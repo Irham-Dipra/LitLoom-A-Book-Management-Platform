@@ -14,7 +14,7 @@ const checkUserActivation = async (req, res, next) => {
       });
     }
 
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'your-secret-key-here');
+    const decoded = jwt.verify(token, require('../config/jwt').JWT_SECRET);
     
     // Check if user exists and is active
     const userResult = await pool.query(
@@ -67,7 +67,7 @@ const checkUserActivation = async (req, res, next) => {
     }
 
     // User is active, add user info to request and continue
-    req.user = user;
+    req.user = { ...user, demo: decoded.demo === true };
     next();
 
   } catch (error) {
@@ -97,7 +97,7 @@ const optionalUserActivationCheck = async (req, res, next) => {
       return next();
     }
 
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'your-secret-key-here');
+    const decoded = jwt.verify(token, require('../config/jwt').JWT_SECRET);
     
     // Check if user exists and is active
     const userResult = await pool.query(
@@ -113,7 +113,7 @@ const optionalUserActivationCheck = async (req, res, next) => {
     const user = userResult.rows[0];
     
     // Set user info regardless of activation status for optional checks
-    req.user = user;
+    req.user = { ...user, demo: decoded.demo === true };
     next();
 
   } catch (error) {

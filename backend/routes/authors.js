@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const pool = require('../db');
 const jwt = require('jsonwebtoken');
-const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key-here';
+const { JWT_SECRET } = require('../config/jwt');
 
 // GET /authors/:id - Get author details with their books
 router.get('/:id', async (req, res) => {

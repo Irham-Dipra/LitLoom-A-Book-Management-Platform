@@ -5,7 +5,7 @@ const jwt = require('jsonwebtoken');
 const pool = require('../db');
 const { body, validationResult } = require('express-validator');
 
-const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key-here';
+const { JWT_SECRET } = require('../config/jwt');
 
 // Middleware to verify JWT token
 const verifyToken = (req, res, next) => {
@@ -30,7 +30,8 @@ const verifyToken = (req, res, next) => {
   }
 };
 
-router.get('/', usersController.getAllUsers);
+// Signed-in users only, and never emails or password hashes.
+router.get('/', verifyToken, usersController.getAllUsers);
 
 // PUT /users/profile - Update user profile
 router.put('/profile', [

@@ -4,7 +4,7 @@ const pool = require('../db');
 const jwt = require('jsonwebtoken');
 const { checkUserActivation, optionalUserActivationCheck } = require('../middleware/userActivationCheck');
 
-const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key-here';
+const { JWT_SECRET } = require('../config/jwt');
 
 // Middleware to verify JWT token (kept for backwards compatibility where activation check isn't needed)
 const verifyToken = (req, res, next) => {
@@ -31,7 +31,11 @@ const verifyToken = (req, res, next) => {
 
 // POST /reviews - Create a new review (requires active user)
 router.post('/', checkUserActivation, async (req, res) => {
-  const { user_id, book_id, title, body, rating } = req.body;
+  // One connection for the whole transaction (BEGIN/COMMIT must run on the same connection).
+  const client = await pool.connect();
+  const { book_id, title, body, rating } = req.body;
+  // The author is the signed-in user, never a user id sent in the request body.
+  const user_id = req.user.id;
 
   if (!user_id || !book_id || !title || !body || !rating) {
     return res.status(400).json({ message: 'Missing required fields' });
@@ -44,10 +48,10 @@ router.post('/', checkUserActivation, async (req, res) => {
 
   try {
     // Use a transaction to ensure both review and rating are saved together
-    await pool.query('BEGIN');
+    await client.query('BEGIN');
 
     // Insert the review
-    const result = await pool.query(
+    const result = await client.query(
       `INSERT INTO reviews (user_id, book_id, title, body, rating, created_at, updated_at)
        VALUES ($1, $2, $3, $4, $5, NOW(), NOW())
        RETURNING *`,
@@ -56,36 +60,38 @@ router.post('/', checkUserActivation, async (req, res) => {
 
     // Insert or update the rating in the ratings table
     // First check if rating exists, then update or insert
-    const existingRating = await pool.query(
+    const existingRating = await client.query(
       `SELECT id FROM ratings WHERE user_id = $1 AND book_id = $2`,
       [user_id, book_id]
     );
 
     if (existingRating.rows.length > 0) {
       // Update existing rating
-      await pool.query(
+      await client.query(
         `UPDATE ratings SET value = $1, created_at = NOW() WHERE user_id = $2 AND book_id = $3`,
         [rating, user_id, book_id]
       );
     } else {
       // Insert new rating
-      await pool.query(
+      await client.query(
         `INSERT INTO ratings (user_id, book_id, value, created_at)
          VALUES ($1, $2, $3, NOW())`,
         [user_id, book_id, rating]
       );
     }
 
-    await pool.query('COMMIT');
+    await client.query('COMMIT');
 
     res.status(201).json({
       message: '✅ Review added successfully',
       review: result.rows[0],
     });
   } catch (err) {
-    await pool.query('ROLLBACK');
+    await client.query('ROLLBACK');
     console.error('❌ Error inserting review:', err.message);
     res.status(500).json({ message: 'Server error' });
+  } finally {
+    client.release();
   }
 });
 
@@ -277,6 +283,8 @@ router.get('/all', async (req, res) => {
 // POST /reviews/:reviewId/vote - Vote on a review
 // POST /reviews/:reviewId/vote - Vote on a review (requires active user)
 router.post('/:reviewId/vote', checkUserActivation, async (req, res) => {
+  // One connection for the whole transaction (BEGIN/COMMIT must run on the same connection).
+  const client = await pool.connect();
   const { reviewId } = req.params;
   let { vote_type } = req.body;
   
@@ -299,10 +307,10 @@ router.post('/:reviewId/vote', checkUserActivation, async (req, res) => {
       return res.status(400).json({ message: 'Invalid vote type. Must be upvote or downvote.' });
     }
 
-    await pool.query('BEGIN');
+    await client.query('BEGIN');
 
     // Check if user already voted on this review
-    const existingVote = await pool.query(
+    const existingVote = await client.query(
       'SELECT vote_type FROM votes WHERE review_id = $1 AND user_id = $2',
       [reviewId, userId]
     );
@@ -312,27 +320,27 @@ router.post('/:reviewId/vote', checkUserActivation, async (req, res) => {
       
       if (currentVote === vote_type) {
         // Remove vote (user clicked same button)
-        await pool.query(
+        await client.query(
           'DELETE FROM votes WHERE review_id = $1 AND user_id = $2',
           [reviewId, userId]
         );
       } else {
         // Update vote (user switched from upvote to downvote or vice versa)
-        await pool.query(
+        await client.query(
           'UPDATE votes SET vote_type = $1, created_at = NOW() WHERE review_id = $2 AND user_id = $3',
           [vote_type, reviewId, userId]
         );
       }
     } else {
       // Insert new vote
-      await pool.query(
+      await client.query(
         'INSERT INTO votes (review_id, user_id, vote_type, created_at) VALUES ($1, $2, $3, NOW())',
         [reviewId, userId, vote_type]
       );
     }
 
     // Update vote counts in reviews table
-    const voteCounts = await pool.query(`
+    const voteCounts = await client.query(`
       SELECT 
         COUNT(CASE WHEN vote_type = 'upvote' THEN 1 END) as upvotes,
         COUNT(CASE WHEN vote_type = 'downvote' THEN 1 END) as downvotes
@@ -340,18 +348,18 @@ router.post('/:reviewId/vote', checkUserActivation, async (req, res) => {
       WHERE review_id = $1
     `, [reviewId]);
 
-    await pool.query(
+    await client.query(
       'UPDATE reviews SET upvotes = $1, downvotes = $2 WHERE id = $3',
       [voteCounts.rows[0].upvotes, voteCounts.rows[0].downvotes, reviewId]
     );
 
     // Get current user's vote
-    const userVote = await pool.query(
+    const userVote = await client.query(
       'SELECT vote_type FROM votes WHERE review_id = $1 AND user_id = $2',
       [reviewId, userId]
     );
 
-    await pool.query('COMMIT');
+    await client.query('COMMIT');
 
     res.json({
       success: true,
@@ -361,15 +369,19 @@ router.post('/:reviewId/vote', checkUserActivation, async (req, res) => {
     });
 
   } catch (err) {
-    await pool.query('ROLLBACK');
+    await client.query('ROLLBACK');
     console.error('❌ Error voting on review:', err);
     res.status(500).json({ message: 'Server error', error: err.message });
+  } finally {
+    client.release();
   }
 });
 
 // POST /reviews/:reviewId/comment - Add a comment to a review
 // POST /reviews/:reviewId/comment - Add comment to review (requires active user)
 router.post('/:reviewId/comment', checkUserActivation, async (req, res) => {
+  // One connection for the whole transaction (BEGIN/COMMIT must run on the same connection).
+  const client = await pool.connect();
   const { reviewId } = req.params;
   const { comment, parent_comment_id } = req.body;
   
@@ -387,10 +399,10 @@ router.post('/:reviewId/comment', checkUserActivation, async (req, res) => {
       return res.status(400).json({ message: 'Comment cannot be empty' });
     }
 
-    await pool.query('BEGIN');
+    await client.query('BEGIN');
 
     // Insert comment into comments table
-    const result = await pool.query(
+    const result = await client.query(
       `INSERT INTO comments (review_id, user_id, body, parent_comment_id, created_at)
        VALUES ($1, $2, $3, $4, NOW())
        RETURNING id, body, created_at`,
@@ -399,16 +411,16 @@ router.post('/:reviewId/comment', checkUserActivation, async (req, res) => {
 
     // If this is a reply, update the parent comment's reply count
     if (parent_comment_id) {
-      await pool.query(
+      await client.query(
         `UPDATE comments SET reply_count = reply_count + 1 WHERE id = $1`,
         [parent_comment_id]
       );
     }
 
-    await pool.query('COMMIT');
+    await client.query('COMMIT');
 
     // Get user info for the response
-    const userInfo = await pool.query(
+    const userInfo = await client.query(
       'SELECT username, first_name, last_name, profile_picture_url FROM users WHERE id = $1',
       [userId]
     );
@@ -432,9 +444,11 @@ router.post('/:reviewId/comment', checkUserActivation, async (req, res) => {
     });
 
   } catch (err) {
-    await pool.query('ROLLBACK');
+    await client.query('ROLLBACK');
     console.error('❌ Error adding comment:', err);
     res.status(500).json({ message: 'Server error', error: err.message });
+  } finally {
+    client.release();
   }
 });
 
@@ -506,6 +520,8 @@ router.get('/comments/:commentId/replies', async (req, res) => {
 // POST /reviews/comments/:commentId/vote - Vote on a comment
 // POST /reviews/comments/:commentId/vote - Vote on comment (requires active user)
 router.post('/comments/:commentId/vote', checkUserActivation, async (req, res) => {
+  // One connection for the whole transaction (BEGIN/COMMIT must run on the same connection).
+  const client = await pool.connect();
   const { commentId } = req.params;
   let { vote_type } = req.body;
   
@@ -528,10 +544,10 @@ router.post('/comments/:commentId/vote', checkUserActivation, async (req, res) =
       return res.status(400).json({ message: 'Invalid vote type. Must be upvote or downvote.' });
     }
 
-    await pool.query('BEGIN');
+    await client.query('BEGIN');
 
     // Check if user already voted on this comment
-    const existingVote = await pool.query(
+    const existingVote = await client.query(
       'SELECT vote_type FROM votes WHERE comment_id = $1 AND user_id = $2',
       [commentId, userId]
     );
@@ -541,27 +557,27 @@ router.post('/comments/:commentId/vote', checkUserActivation, async (req, res) =
       
       if (currentVote === vote_type) {
         // Remove vote (user clicked same button)
-        await pool.query(
+        await client.query(
           'DELETE FROM votes WHERE comment_id = $1 AND user_id = $2',
           [commentId, userId]
         );
       } else {
         // Update vote (user switched from upvote to downvote or vice versa)
-        await pool.query(
+        await client.query(
           'UPDATE votes SET vote_type = $1, created_at = NOW() WHERE comment_id = $2 AND user_id = $3',
           [vote_type, commentId, userId]
         );
       }
     } else {
       // Insert new vote
-      await pool.query(
+      await client.query(
         'INSERT INTO votes (comment_id, user_id, vote_type, created_at) VALUES ($1, $2, $3, NOW())',
         [commentId, userId, vote_type]
       );
     }
 
     // Update vote counts in comments table
-    const voteCounts = await pool.query(`
+    const voteCounts = await client.query(`
       SELECT 
         COUNT(CASE WHEN vote_type = 'upvote' THEN 1 END) as upvotes,
         COUNT(CASE WHEN vote_type = 'downvote' THEN 1 END) as downvotes
@@ -569,18 +585,18 @@ router.post('/comments/:commentId/vote', checkUserActivation, async (req, res) =
       WHERE comment_id = $1
     `, [commentId]);
 
-    await pool.query(
+    await client.query(
       'UPDATE comments SET upvotes = $1, downvotes = $2 WHERE id = $3',
       [voteCounts.rows[0].upvotes, voteCounts.rows[0].downvotes, commentId]
     );
 
     // Get current user's vote
-    const userVote = await pool.query(
+    const userVote = await client.query(
       'SELECT vote_type FROM votes WHERE comment_id = $1 AND user_id = $2',
       [commentId, userId]
     );
 
-    await pool.query('COMMIT');
+    await client.query('COMMIT');
 
     res.json({
       success: true,
@@ -590,9 +606,11 @@ router.post('/comments/:commentId/vote', checkUserActivation, async (req, res) =
     });
 
   } catch (err) {
-    await pool.query('ROLLBACK');
+    await client.query('ROLLBACK');
     console.error('❌ Error voting on comment:', err);
     res.status(500).json({ message: 'Server error', error: err.message });
+  } finally {
+    client.release();
   }
 });
 

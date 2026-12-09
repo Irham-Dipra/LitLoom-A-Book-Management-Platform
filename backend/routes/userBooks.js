@@ -9,7 +9,7 @@ const router = express.Router();
 
 // Middleware to verify JWT token
 const jwt = require('jsonwebtoken');
-const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key-here';
+const { JWT_SECRET } = require('../config/jwt');
 
 const verifyToken = (req, res, next) => {
   const token = req.header('Authorization')?.replace('Bearer ', '');
@@ -765,13 +765,16 @@ router.post('/books/:bookId/rate', checkUserActivation, async (req, res) => {
     }
 
     // Round to 2 decimal places
-    newAverageRating = Math.round(newAverageRating * 100) / 100;
+    // Keep the average on the 0-5 scale (the approximation above can drift past 5).
+    newAverageRating = Math.min(5, Math.max(0, Math.round(newAverageRating * 100) / 100));
 
-    // Update book's average rating
-    await client.query(
-      'UPDATE books SET average_rating = $1 WHERE id = $2',
-      [newAverageRating, bookId]
-    );
+    // Update book's average rating (not for the shared demo account, whose ratings reset nightly)
+    if (!req.user.demo) {
+      await client.query(
+        'UPDATE books SET average_rating = $1 WHERE id = $2',
+        [newAverageRating, bookId]
+      );
+    }
 
     // Commit transaction
     await client.query('COMMIT');
@@ -866,13 +869,16 @@ router.delete('/books/:bookId/rating', verifyToken, async (req, res) => {
     // Calculate new average rating (removing one rating)
     const adjustedTotalPoints = currentTotalPoints - oldRating;
     const newTotalRatings = currentTotalRatings - 1;
-    const newAverageRating = Math.round((adjustedTotalPoints / newTotalRatings) * 100) / 100;
+    // Keep the average on the 0-5 scale (the approximation above can drift past 5).
+    const newAverageRating = Math.min(5, Math.max(0, Math.round((adjustedTotalPoints / newTotalRatings) * 100) / 100));
 
-    // Update book's average rating
-    await client.query(
-      'UPDATE books SET average_rating = $1 WHERE id = $2',
-      [newAverageRating, bookId]
-    );
+    // Update book's average rating (not for the shared demo account, whose ratings reset nightly)
+    if (!req.user.demo) {
+      await client.query(
+        'UPDATE books SET average_rating = $1 WHERE id = $2',
+        [newAverageRating, bookId]
+      );
+    }
 
     // Commit transaction
     await client.query('COMMIT');

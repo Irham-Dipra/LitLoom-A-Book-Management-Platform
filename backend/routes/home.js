@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const pool = require('../db');
 const jwt = require('jsonwebtoken');
-const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key-here';
+const { JWT_SECRET } = require('../config/jwt');
 
 // GET / - Homepage data with multiple book sections
 router.get('/', async (req, res) => {
@@ -14,7 +14,7 @@ router.get('/', async (req, res) => {
     if (token) {
       try {
         const decoded = jwt.verify(token, JWT_SECRET);
-        userId = decoded.id;
+        userId = Number.isInteger(Number(decoded.id)) ? Number(decoded.id) : null;
       } catch (error) {
         // Token invalid, but we'll continue without user data
         console.log('Invalid token provided, continuing without user data');
@@ -22,7 +22,7 @@ router.get('/', async (req, res) => {
     }
 
     // Use a subquery approach to get first author and avoid duplicates
-    const buildQuery = (whereClause = '', orderClause = '') => {
+    const buildQuery = (whereClause = '', orderClause = '', extraSelect = '') => {
       const userSelect = userId ? `, ub.shelf, rt.value as user_rating` : `, null as shelf, null as user_rating`;
       const userJoin = userId ? `LEFT JOIN user_books ub ON b.id = ub.book_id AND ub.user_id = ${userId}` : '';
       const ratingJoin = userId ? `LEFT JOIN ratings rt ON b.id = rt.book_id AND rt.user_id = ${userId}` : '';
@@ -47,6 +47,7 @@ router.get('/', async (req, res) => {
             WHERE bg.book_id = b.id
           ) as genres
           ${userSelect}
+          ${extraSelect}
         FROM books b
         ${userJoin}
         ${ratingJoin}
@@ -68,10 +69,23 @@ router.get('/', async (req, res) => {
       `ORDER BY b.average_rating DESC, b.id ASC`
     );
 
-    // Query 3: Trending books (recently added books with good ratings)
+    // Query 3: Trending - books readers shelved, rated or reviewed recently.
+    // Activity in the last 30 days counts most; older activity breaks ties, so the
+    // section is never empty while the site is quiet.
     const trendingQuery = buildQuery(
-      `WHERE b.created_at >= NOW() - INTERVAL '30 days' AND b.average_rating >= 3.0`,
-      `ORDER BY b.created_at DESC, b.average_rating DESC`
+      `JOIN (
+         SELECT book_id,
+                SUM(CASE WHEN at >= NOW() - INTERVAL '30 days' THEN 1 ELSE 0 END) AS recent,
+                COUNT(*) AS total
+         FROM (
+           SELECT book_id, date_added::timestamp AS at FROM user_books
+           UNION ALL SELECT book_id, created_at FROM ratings
+           UNION ALL SELECT book_id, created_at FROM reviews
+         ) activity
+         GROUP BY book_id
+       ) act ON act.book_id = b.id`,
+      `ORDER BY act.recent DESC, act.total DESC, b.average_rating DESC`,
+      `, act.recent`
     );
 
     // Query 4: Classic books (published before 2002)
@@ -104,7 +118,7 @@ router.get('/', async (req, res) => {
           count: allTimeResult.rows.length
         },
         trending: {
-          title: 'Trending This Month',
+          title: trendingResult.rows.length && Number(trendingResult.rows[0].recent) > 0 ? 'Trending This Month' : 'Popular on LitLoom',
           books: trendingResult.rows,
           count: trendingResult.rows.length
         },

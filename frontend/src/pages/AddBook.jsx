@@ -86,7 +86,7 @@ const AddBook = () => {
         console.log('Testing server connection...');
         const response = await fetch(`${API_URL}/addBook/genres`, {
           method: 'GET',
-          headers: { 'Content-Type': 'application/json' }
+          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${localStorage.getItem('token')}` }
         });
         
         console.log('Server connection test - Status:', response.status);
@@ -158,7 +158,7 @@ const AddBook = () => {
     try {
       await fetch(`${API_URL}/addBook/rollback-session`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${localStorage.getItem('token')}` },
         body: JSON.stringify({ sessionId })
       });
     } catch (error) {
@@ -295,7 +295,7 @@ const AddBook = () => {
       console.log('Adding genre:', { name: newGenre, sessionId }); // Debug log
       const response = await fetch(`${API_URL}/addBook/genres`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${localStorage.getItem('token')}` },
         body: JSON.stringify({ name: newGenre, sessionId })
       });
       
@@ -337,7 +337,7 @@ const AddBook = () => {
       console.log('Adding language:', { ...newLanguage, sessionId }); // Debug log
       const response = await fetch(`${API_URL}/addBook/languages`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${localStorage.getItem('token')}` },
         body: JSON.stringify({ ...newLanguage, sessionId })
       });
       const data = await response.json();
@@ -375,7 +375,7 @@ const AddBook = () => {
       console.log('Adding publication:', { ...newPublication, sessionId }); // Debug log
       const response = await fetch(`${API_URL}/addBook/publication_houses`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${localStorage.getItem('token')}` },
         body: JSON.stringify({ ...newPublication, sessionId })
       });
       const data = await response.json();
@@ -413,7 +413,7 @@ const AddBook = () => {
       console.log('Adding author:', { ...newAuthor, sessionId }); // Debug log
       const response = await fetch(`${API_URL}/addBook/authors`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${localStorage.getItem('token')}` },
         body: JSON.stringify({ ...newAuthor, sessionId })
       });
       const data = await response.json();
@@ -461,7 +461,7 @@ const AddBook = () => {
     try {
       const response = await fetch(`${API_URL}/addBook/books`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${localStorage.getItem('token')}` },
         body: JSON.stringify(payload)
       });
       const data = await response.json();

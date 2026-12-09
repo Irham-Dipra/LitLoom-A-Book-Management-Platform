@@ -11,7 +11,7 @@ const verifyModerator = async (req, res, next) => {
   
   try {
     const jwt = require('jsonwebtoken');
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'your-secret-key-here');
+    const decoded = jwt.verify(token, require('../config/jwt').JWT_SECRET);
     
     // Check if user exists and is moderator
     const userResult = await pool.query('SELECT u.id, u.username FROM users u JOIN moderator_accounts m ON u.id = m.user_id WHERE u.id = $1', [decoded.id]);
@@ -262,6 +262,8 @@ router.get('/books/:id', verifyModerator, async (req, res) => {
 
 // Update book
 router.put('/books/:id', verifyModerator, async (req, res) => {
+  // One connection for the whole transaction (BEGIN/COMMIT must run on the same connection).
+  const client = await pool.connect();
   try {
     const { id } = req.params;
     const {
@@ -270,7 +272,7 @@ router.put('/books/:id', verifyModerator, async (req, res) => {
     } = req.body;
 
     // Start transaction
-    await pool.query('BEGIN');
+    await client.query('BEGIN');
 
     // Update book
     const updateQuery = `
@@ -282,35 +284,35 @@ router.put('/books/:id', verifyModerator, async (req, res) => {
       RETURNING *
     `;
 
-    const bookResult = await pool.query(updateQuery, [
+    const bookResult = await client.query(updateQuery, [
       title, description, publication_date, cover_image, original_country,
       language_id, publication_house_id, isbn, page, id
     ]);
 
     if (bookResult.rows.length === 0) {
-      await pool.query('ROLLBACK');
+      await client.query('ROLLBACK');
       return res.status(404).json({ success: false, message: 'Book not found' });
     }
 
     // Update authors
     if (authors && Array.isArray(authors)) {
-      await pool.query('DELETE FROM book_authors WHERE book_id = $1', [id]);
+      await client.query('DELETE FROM book_authors WHERE book_id = $1', [id]);
       
       for (const authorId of authors) {
-        await pool.query('INSERT INTO book_authors (book_id, author_id) VALUES ($1, $2)', [id, authorId]);
+        await client.query('INSERT INTO book_authors (book_id, author_id) VALUES ($1, $2)', [id, authorId]);
       }
     }
 
     // Update genres
     if (genres && Array.isArray(genres)) {
-      await pool.query('DELETE FROM book_genres WHERE book_id = $1', [id]);
+      await client.query('DELETE FROM book_genres WHERE book_id = $1', [id]);
       
       for (const genreId of genres) {
-        await pool.query('INSERT INTO book_genres (book_id, genre_id) VALUES ($1, $2)', [id, genreId]);
+        await client.query('INSERT INTO book_genres (book_id, genre_id) VALUES ($1, $2)', [id, genreId]);
       }
     }
 
-    await pool.query('COMMIT');
+    await client.query('COMMIT');
 
     res.json({
       success: true,
@@ -319,9 +321,11 @@ router.put('/books/:id', verifyModerator, async (req, res) => {
     });
 
   } catch (error) {
-    await pool.query('ROLLBACK');
+    await client.query('ROLLBACK');
     console.error('Error updating book:', error);
     res.status(500).json({ success: false, message: 'Server error updating book' });
+  } finally {
+    client.release();
   }
 });
 

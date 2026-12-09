@@ -22,6 +22,21 @@ app.use(cors({
 app.use(express.json());
 
 
+// The shared demo account can use the library, ratings, reviews and comments,
+// but cannot change the account itself (it resets every night anyway).
+app.use((req, res, next) => {
+  if (req.method === 'PUT' && req.path === '/users/profile') {
+    const token = req.header('Authorization')?.replace('Bearer ', '');
+    try {
+      const { JWT_SECRET } = require('./config/jwt');
+      if (token && require('jsonwebtoken').verify(token, JWT_SECRET).demo) {
+        return res.status(403).json({ success: false, message: 'Editing the profile is disabled for the demo account' });
+      }
+    } catch (e) { /* invalid tokens are handled by the route */ }
+  }
+  next();
+});
+
 const userRoutes = require('./routes/users');
 const authRoutes = require('./routes/auth');
 const homeRoutes = require('./routes/home');
@@ -36,6 +51,7 @@ const genreRoutes = require('./routes/genres');
 const analyticsRoutes = require('./routes/analytics');
 const moderatorBooksRoutes = require('./routes/moderatorBooks');
 const userManagementRoutes = require('./routes/userManagement');
+const internalRoutes = require('./routes/internal');
 const reactivationScheduler = require('./utils/scheduler');
 
 
@@ -54,6 +70,9 @@ app.use('/genres', genreRoutes);
 app.use('/analytics', analyticsRoutes);
 app.use('/moderator', moderatorBooksRoutes);
 app.use('/moderator', userManagementRoutes);
+app.use('/internal', internalRoutes);
+
+app.get('/health', (req, res) => res.json({ ok: true }));
 
 app.get('/books/:id', async (req, res) => {
   const { id } = req.params; 
@@ -64,7 +83,7 @@ app.get('/books/:id', async (req, res) => {
     
     if (token) {
       const jwt = require('jsonwebtoken');
-      const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key-here';
+      const { JWT_SECRET } = require('./config/jwt');
       try {
         const decoded = jwt.verify(token, JWT_SECRET);
         userId = decoded.id;
@@ -174,14 +193,13 @@ app.get('/books/:id', async (req, res) => {
   }
 });
 
-// Start server
-app.listen(PORT, () => {
-  console.log(`Server running at port ${PORT}`);
-  
-  // Start the user reactivation scheduler
-  reactivationScheduler.start();
-});
+// Run as a normal server locally (node index.js). On Vercel the app is exported
+// and the daily cron job (/internal/daily) replaces the hourly scheduler.
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Server running at port ${PORT}`);
+    reactivationScheduler.start();
+  });
+}
 
-
-
-
+module.exports = app;

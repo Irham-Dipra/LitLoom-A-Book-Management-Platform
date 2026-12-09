@@ -10,13 +10,27 @@ const verifyToken = require('./auth').verifyToken || (async (req, res, next) => 
   }
   try {
     const jwt = require('jsonwebtoken');
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'your-secret-key-here');
+    const decoded = jwt.verify(token, require('../config/jwt').JWT_SECRET);
     req.user = decoded;
     next();
   } catch (error) {
     res.status(400).json({ success: false, message: 'Invalid token' });
   }
 });
+
+// User-level analytics show other people's activity: moderators only.
+const requireModerator = async (req, res, next) => {
+  try {
+    const result = await pool.query('SELECT 1 FROM moderator_accounts WHERE user_id = $1', [req.user.id]);
+    if (result.rows.length === 0) {
+      return res.status(403).json({ success: false, message: 'Moderator access required' });
+    }
+    next();
+  } catch (error) {
+    console.error('Moderator check failed:', error);
+    res.status(500).json({ success: false, message: 'Server error' });
+  }
+};
 
 // Genre-wise ratings analytics with enhanced metrics
 router.get('/genre-ratings', verifyToken, async (req, res) => {
@@ -638,7 +652,7 @@ router.get('/trends', verifyToken, async (req, res) => {
 });
 
 // User Active Time Insights - hourly activity analysis
-router.get('/user-activity-time', verifyToken, async (req, res) => {
+router.get('/user-activity-time', verifyToken, requireModerator, async (req, res) => {
   try {
     const { startDate, endDate } = req.query;
     
@@ -702,7 +716,7 @@ router.get('/user-activity-time', verifyToken, async (req, res) => {
 });
 
 // User Engagement & Ranking System
-router.get('/user-engagement', verifyToken, async (req, res) => {
+router.get('/user-engagement', verifyToken, requireModerator, async (req, res) => {
   try {
     const { startDate, endDate, limit = 20, userId } = req.query;
     
@@ -779,7 +793,7 @@ router.get('/user-engagement', verifyToken, async (req, res) => {
 });
 
 // User Base Overview
-router.get('/user-base-overview', verifyToken, async (req, res) => {
+router.get('/user-base-overview', verifyToken, requireModerator, async (req, res) => {
   try {
     const { status, limit = 50, offset = 0 } = req.query;
     
@@ -885,7 +899,7 @@ router.get('/user-base-overview', verifyToken, async (req, res) => {
 });
 
 // Detailed User Activity Profile
-router.get('/user-activity-profile/:userId', verifyToken, async (req, res) => {
+router.get('/user-activity-profile/:userId', verifyToken, requireModerator, async (req, res) => {
   try {
     const { userId } = req.params;
     

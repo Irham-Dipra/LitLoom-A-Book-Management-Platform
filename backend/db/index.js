@@ -15,6 +15,8 @@ const pool = new Pool({
   // The database suspends when idle and drops open connections, so don't keep idle ones long.
   idleTimeoutMillis: 30000,
   connectionTimeoutMillis: 15000,
+  // Serverless functions each hold their own pool: keep it small (Neon's pooler handles the rest).
+  max: process.env.VERCEL ? 3 : 10,
 });
 
 // A dropped idle connection must not crash the server; the pool opens a new one on the next query.

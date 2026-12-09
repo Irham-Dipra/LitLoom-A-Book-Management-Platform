@@ -8,7 +8,7 @@ const { withTransaction } = require('../utils/transactionHelper');
 const router = express.Router();
 
 // JWT Secret (you should put this in your .env file)
-const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key-here';
+const { JWT_SECRET } = require('../config/jwt');
 
 // Sign Up Route
 router.post('/signup', [
@@ -153,6 +153,25 @@ router.post('/signin', [
       success: false,
       message: 'Server error during signin'
     });
+  }
+});
+
+// POST /auth/demo - sign in as the shared demo reader (no password; the account resets nightly)
+router.post('/demo', async (req, res) => {
+  try {
+    const result = await pool.query(
+      `SELECT id, email, username, first_name, last_name, bio, profile_picture_url, reading_goal, created_at
+       FROM users WHERE username = 'demo'`
+    );
+    if (result.rows.length === 0) {
+      return res.status(404).json({ success: false, message: 'Demo account is not available' });
+    }
+    const user = result.rows[0];
+    const token = jwt.sign({ id: user.id, email: user.email, demo: true }, JWT_SECRET, { expiresIn: '30d' });
+    res.json({ success: true, message: 'Signed in as the demo reader', token, user: { ...user, demo: true } });
+  } catch (error) {
+    console.error('Demo signin error:', error);
+    res.status(500).json({ success: false, message: 'Server error during demo signin' });
   }
 });
 

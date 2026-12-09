@@ -12,7 +12,7 @@ const verifyModeratorToken = async (req, res, next) => {
       return res.status(401).json({ success: false, message: 'Access denied. No token provided.' });
     }
 
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'your-secret-key-here');
+    const decoded = jwt.verify(token, require('../config/jwt').JWT_SECRET);
     
     // Check if user exists and is a moderator (using moderator_accounts table)
     const userResult = await pool.query(`
