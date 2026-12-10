@@ -107,10 +107,16 @@ router.get('/', verifyToken, async (req, res) => {
     const user_id = req.user.id;
 
     const wishlist = await pool.query(
-      `SELECT ub.*, b.* 
-       FROM user_books ub 
-       JOIN books b ON ub.book_id = b.id 
-       WHERE ub.user_id = $1 AND ub.shelf = $2`,
+      `SELECT ub.id, ub.book_id, ub.shelf, ub.date_added AS created_at,
+              b.title, b.description, b.cover_image AS cover_url, b.average_rating,
+              (SELECT a.name FROM book_authors ba JOIN authors a ON a.id = ba.author_id
+                WHERE ba.book_id = b.id ORDER BY a.id LIMIT 1) AS author,
+              (SELECT array_agg(DISTINCT btrim(g.name)) FROM book_genres bg JOIN genres g ON g.id = bg.genre_id
+                WHERE bg.book_id = b.id) AS genres
+       FROM user_books ub
+       JOIN books b ON ub.book_id = b.id
+       WHERE ub.user_id = $1 AND ub.shelf = $2
+       ORDER BY ub.date_added DESC`,
       [user_id, 'want-to-read']
     );
 
