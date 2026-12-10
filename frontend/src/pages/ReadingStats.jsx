@@ -404,7 +404,7 @@ function ReadingStats() {
                 <div className="genre-list">
                   {getTopGenres().map((genre, index) => (
                     <div key={index} className="genre-item">
-                      <span className="genre-name">{genre.genre}</span>
+                      <span className="genre-name">{genre.genre?.trim()}</span>
                       <div className="genre-bar">
                         <div 
                           className="genre-fill" 

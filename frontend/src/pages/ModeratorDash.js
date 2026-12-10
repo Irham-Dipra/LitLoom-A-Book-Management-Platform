@@ -5,6 +5,7 @@ import './Moderator.css';
 import Navbar from '../components/Navbar';
 import { FilterProvider } from '../contexts/FilterContext';
 import API_URL from '../config/api';
+import { clearSession } from '../auth/session';
 
 const ModeratorDash = () => {
   const navigate = useNavigate();
@@ -55,8 +56,7 @@ const ModeratorDash = () => {
       console.error('Error during logout:', error);
     }
 
-    localStorage.removeItem('token');
-    localStorage.removeItem('loggedIn');
+    clearSession();
     navigate('/');
     window.location.reload();
   };

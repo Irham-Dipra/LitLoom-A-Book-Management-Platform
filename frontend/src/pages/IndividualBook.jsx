@@ -448,7 +448,8 @@ function IndividualBook() {
         <div className="book-main-section">
           <div className="book-cover-area">
             <img
-              src={book.cover_image || '/default-book-cover.jpg'}
+              src={book.cover_image || '/default-book-cover.svg'}
+                    onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = '/default-book-cover.svg'; }}
               alt={book.title}
               className="book-cover-image"
             />
@@ -549,7 +550,7 @@ function IndividualBook() {
                             className="genre-tag clickable"
                             onClick={() => navigate(`/genre/${genre.id}`)}
                           >
-                            {genre.name}
+                            {genre.name?.trim()}
                           </span>
                         ))
                       : Array.isArray(book.genres) && book.genres.length > 0
@@ -558,7 +559,7 @@ function IndividualBook() {
                             key={i} 
                             className="genre-tag"
                           >
-                            {genreName}
+                            {String(genreName).trim()}
                           </span>
                         ))
                       : <span className="genre-tag">Unknown</span>}

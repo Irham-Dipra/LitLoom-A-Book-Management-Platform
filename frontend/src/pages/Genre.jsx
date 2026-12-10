@@ -193,7 +193,7 @@ function Genre() {
               📚
             </div>
             <div className="genre-details">
-              <h1 className="genre-name">{genre.name}</h1>
+              <h1 className="genre-name">{genre.name?.trim()}</h1>
               <div className="genre-stats">
                 <span className="books-count">{totalBooks} books</span>
               </div>
@@ -203,7 +203,7 @@ function Genre() {
 
         <div className="genre-books-section">
           <div className="section-header">
-            <h2>Books in {genre.name}</h2>
+            <h2>Books in {genre.name?.trim()}</h2>
             
             <div className="sort-controls">
               <div className="sort-options">

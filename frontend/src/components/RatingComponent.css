@@ -28,19 +28,16 @@
 }
 
 .rating-star.filled {
-  color: #ffd700;
-  text-shadow: 0 0 2px rgba(255, 215, 0, 0.5);
+  color: var(--star);
+  text-shadow: 0 0 2px rgb(var(--star-rgb) / 0.5);
 }
 
 .rating-star.half-filled {
-  background: linear-gradient(90deg, #ffd700 50%, #ddd 50%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--text);
 }
 
 .rating-star.empty {
-  color: #ddd;
+  color: var(--text);
 }
 
 .rating-component.interactive .rating-star:hover {
@@ -49,14 +46,14 @@
 
 .rating-component.interactive .rating-star.filled:hover,
 .rating-component.interactive .rating-star.empty:hover {
-  color: #ffed4e;
-  text-shadow: 0 0 4px rgba(255, 237, 78, 0.7);
+  color: var(--star);
+  text-shadow: 0 0 4px rgb(var(--star-rgb) / 0.7);
 }
 
 .rating-value {
   font-size: 14px;
   font-weight: 500;
-  color: #666;
+  color: var(--muted);
   margin-left: 4px;
 }
 
@@ -66,7 +63,7 @@
   left: 50%;
   transform: translateX(-50%);
   background: rgba(0, 0, 0, 0.8);
-  color: white;
+  color: var(--text);
   padding: 4px 8px;
   border-radius: 4px;
   font-size: 12px;
@@ -92,36 +89,36 @@
 }
 
 .existing-rating-note {
-  color: #666;
+  color: var(--muted);
   font-weight: normal;
   font-size: 0.9em;
   margin-left: 8px;
 }
 
 .rating-required {
-  color: #d73502;
+  color: var(--danger);
   font-weight: 500;
 }
 
 .submit-btn-clean.disabled {
-  background-color: #ccc;
-  color: #666;
+  background-color: var(--surface-3);
+  color: var(--muted);
   cursor: not-allowed;
   opacity: 0.6;
 }
 
 .submit-btn-clean.disabled:hover {
-  background-color: #ccc;
+  background-color: var(--surface-3);
   transform: none;
 }
 
 .shelf-untracked {
-  background-color: #f5f5f5;
-  color: #666;
-  border: 1px solid #ddd;
+  background-color: var(--surface-2);
+  color: var(--muted);
+  border: 1px solid var(--line-strong);
 }
 
 .shelf-untracked:hover {
-  background-color: #e8e8e8;
-  border-color: #bbb;
+  background-color: var(--surface-3);
+  border-color: var(--line-strong);
 }

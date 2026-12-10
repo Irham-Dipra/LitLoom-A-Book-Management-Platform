@@ -445,7 +445,8 @@ function MyBooks() {
                       <tr key={book.id} className="book-row">
                         <td className="book-cover">
                           <img 
-                            src={book.cover_url || '/default-book-cover.jpg'} 
+                            src={book.cover_url || '/default-book-cover.svg'}
+                    onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = '/default-book-cover.svg'; }} 
                             alt={book.title}
                             onClick={() => handleBookClick(book.id)}
                           />

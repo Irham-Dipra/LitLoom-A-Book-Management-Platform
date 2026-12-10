@@ -404,7 +404,7 @@ const handleRatingChange = async (rating) => {
       <div
         className="book-image"
         style={{
-          backgroundImage: coverUrl ? `url(${coverUrl})` : undefined,
+          backgroundImage: `url(${coverUrl || '/default-book-cover.svg'}), url('/default-book-cover.svg')`,
         }}
       >
         <div
@@ -418,7 +418,7 @@ const handleRatingChange = async (rating) => {
       <div className="book-details">
         <div className="rating-row">
           <span className="avg-rating">
-            <FaStar className="star-icon yellow" /> {currentAverageRating}
+            <FaStar className="star-icon yellow" /> {Math.min(5, Number(currentAverageRating) || 0).toFixed(1)}
           </span>
           <div onClick={(e) => e.stopPropagation()}>
             <RatingComponent

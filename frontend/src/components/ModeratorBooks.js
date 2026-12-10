@@ -427,7 +427,8 @@ const ModeratorBooks = () => {
                     <td>
                       <div className="book-title-cell">
                         <img 
-                          src={book.cover_image || '/default-book-cover.png'} 
+                          src={book.cover_image || '/default-book-cover.svg'}
+                    onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = '/default-book-cover.svg'; }} 
                           alt={book.title}
                           className="book-cover-small"
                         />

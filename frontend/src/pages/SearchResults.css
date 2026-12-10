@@ -1,64 +1,61 @@
 /* Container for filter bar - positioned right after navbar */
-.filter-container {
+.page-search .filter-container {
   width: 100%;
   z-index: 999;
 }
 
 /* Search results specific styles */
-.search-results-header {
+.page-search .search-results-header {
   padding: 1rem 2rem;
 }
 
-.active-filters {
+.page-search .active-filters {
   margin-bottom: 1rem;
   padding: 1rem;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgb(var(--surface-2-rgb) / 0.1);
   border-radius: 8px;
   backdrop-filter: blur(10px);
 }
 
-.active-filters h3 {
-  color: white;
+.page-search .active-filters h3 {
+  color: var(--text);
   margin-bottom: 0.5rem;
   font-size: 1rem;
 }
 
-.filter-tags {
+.page-search .filter-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
 }
 
-.filter-tag {
-  background: rgba(66, 153, 225, 0.8);
-  color: white;
+.page-search .filter-tag {
+  background: rgb(var(--accent-rgb) / 0.8);
+  color: var(--text);
   padding: 0.3rem 0.8rem;
   border-radius: 20px;
   font-size: 0.85rem;
   font-weight: 500;
 }
 
-.error-message, .no-results {
+.page-search .error-message, .page-search .no-results {
   padding: 1rem 2rem;
-  color: white;
+  color: var(--text);
   text-align: center;
 }
 
-.search-welcome {
+.page-search .search-welcome {
   padding: 3rem 2rem;
   text-align: center;
 }
 
-.search-welcome h3 {
+.page-search .search-welcome h3 {
+  color: var(--text);
   font-size: 1.5rem;
   margin-bottom: 1rem;
-  background: linear-gradient(135deg, #4cc9f0, #7209b7);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
 }
 
-.search-welcome p {
+.page-search .search-welcome p {
   font-size: 1rem;
   line-height: 1.6;
 }

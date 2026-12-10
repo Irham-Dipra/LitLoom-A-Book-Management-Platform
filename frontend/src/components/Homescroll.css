@@ -1,72 +1,88 @@
+/* A titled, horizontally scrolling row of book cards. */
 .book-section {
-  margin-top: 3rem;
+  margin-top: 40px;
 }
 
-.section-title {
-  font-size: 2rem;
-  font-weight: 700;
-  color: white;
-  margin-bottom: 1.2rem;
-  animation: fadeInUp 1s ease forwards;
-  animation-delay: 0.4s;
-}
-
-.scroll-container {
-  position: relative;
-}
-
-.book-list {
+.book-section .section-title {
   display: flex;
-  gap: 1.4rem;
+  align-items: baseline;
+  gap: 14px;
+  margin: 0 0 16px;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+.book-section .section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+  transform: translateY(-6px);
+}
+
+.book-section .scroll-container { position: relative; }
+
+.book-section .book-list {
+  display: flex;
+  gap: 16px;
   overflow-x: auto;
-  padding-bottom: 1rem;
+  padding: 4px 2px 18px;
   scroll-behavior: smooth;
+  scroll-snap-type: x proximity;
   scrollbar-width: none;
   -ms-overflow-style: none;
+  /* soft fade at both edges */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 48px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 48px), transparent 100%);
 }
+.book-section .book-list::-webkit-scrollbar { display: none; }
 
-.book-list::-webkit-scrollbar {
-  display: none;
-}
-
-.book-list > * {
+.book-section .book-list > * {
   flex: 0 0 auto;
+  scroll-snap-align: start;
   opacity: 0;
-  animation-fill-mode: forwards;
-  animation-name: fadeInUp;
-  animation-duration: 0.8s;
-  animation-timing-function: ease;
+  animation: row-rise 0.6s ease forwards;
   animation-delay: var(--delay);
 }
+@keyframes row-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
-.scroll-btn {
+.book-section .scroll-btn {
   position: absolute;
-  top: 50%;
+  top: 40%;
   transform: translateY(-50%);
-  background: transparent;
-  border: 2px solid white;
-  color: white;
-  padding: 0.6rem;
-  border-radius: 50%;
-  cursor: pointer;
   z-index: 10;
-  transition: all 0.3s ease;
-  font-size: 1.2rem;
+  width: 40px;
+  height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: rgb(var(--bg-rgb) / 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--text);
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.book-section .scroll-btn:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.book-section .scroll-btn.left { left: 6px; }
+.book-section .scroll-btn.right { right: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .book-section .book-list > * { animation: none; opacity: 1; }
 }
 
-.scroll-btn:hover {
-  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-  color: #2c5364;
-  border-color: #2c5364;
-}
-
-.scroll-btn.left {
-  left: -1.5rem;
-}
-
-.scroll-btn.right {
-  right: -1.5rem;
+@media (max-width: 760px) {
+  .book-section { margin-top: 28px; }
+  .book-section .section-title { font-size: 1.25rem; }
+  .book-section .scroll-btn { display: none; }   /* swipe on phones */
+  .book-section .book-list { gap: 12px; }
 }

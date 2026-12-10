@@ -1,10 +1,10 @@
 .filter-bar {
   position: relative;
   width: 100%;
-  background: rgba(20, 20, 20, 0.95);
+  background: rgb(var(--bg-rgb) / 0.95);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-  color: white;
+  border-bottom: 1px solid rgb(var(--text-rgb) / 0.12);
+  color: var(--text);
   z-index: 1000;
   animation: slideDown 0.3s ease;
   max-height: 80vh;
@@ -27,10 +27,10 @@
   justify-content: space-between;
   align-items: center;
   padding: 1.5rem 2rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  border-bottom: 1px solid rgb(var(--text-rgb) / 0.12);
   position: sticky;
   top: 0;
-  background: rgba(20, 20, 20, 0.95);
+  background: rgb(var(--bg-rgb) / 0.95);
   backdrop-filter: blur(10px);
 }
 
@@ -47,25 +47,25 @@
 }
 
 .clear-btn {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  color: white;
+  background: rgb(var(--surface-2-rgb) / 0.1);
+  border: 1px solid rgb(var(--text-rgb) / 0.18);
+  color: var(--text);
   padding: 0.5rem 1rem;
-  border-radius: 6px;
+  border-radius: var(--pill);
   cursor: pointer;
   font-size: 0.9rem;
   transition: all 0.3s ease;
 }
 
 .clear-btn:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgb(var(--surface-2-rgb) / 0.2);
   transform: translateY(-1px);
 }
 
 .close-btn {
   background: none;
   border: none;
-  color: white;
+  color: var(--text);
   font-size: 1.5rem;
   cursor: pointer;
   padding: 0.5rem;
@@ -79,7 +79,7 @@
 }
 
 .close-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgb(var(--surface-2-rgb) / 0.1);
   transform: scale(1.1);
 }
 
@@ -97,17 +97,17 @@
 }
 
 .filter-section {
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgb(var(--text-rgb) / 0.09);
   border-radius: 12px;
   padding: 1.5rem;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgb(var(--surface-2-rgb) / 0.05);
   transition: all 0.3s ease;
   height: fit-content;
 }
 
 .filter-section:hover {
-  border-color: rgba(255, 255, 255, 0.25);
-  background: rgba(255, 255, 255, 0.08);
+  border-color: rgb(var(--text-rgb) / 0.15);
+  background: rgb(var(--surface-2-rgb) / 0.08);
   transform: translateY(-2px);
 }
 
@@ -115,9 +115,9 @@
   margin: 0 0 1.2rem 0;
   font-size: 1.1rem;
   font-weight: 600;
-  color: #fff;
+  color: var(--text);
   text-align: center;
-  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 2px solid rgb(var(--text-rgb) / 0.06);
   padding-bottom: 0.8rem;
 }
 
@@ -128,10 +128,10 @@
 .search-input {
   width: 100%;
   padding: 0.75rem 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  border: 1px solid rgb(var(--text-rgb) / 0.18);
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.1);
-  color: white;
+  background: rgb(var(--surface-2-rgb) / 0.1);
+  color: var(--text);
   font-size: 0.9rem;
   transition: all 0.3s ease;
   box-sizing: border-box;
@@ -139,19 +139,19 @@
 
 .search-input:focus {
   outline: none;
-  border-color: rgba(255, 255, 255, 0.5);
-  background: rgba(255, 255, 255, 0.15);
+  border-color: rgb(var(--text-rgb) / 0.3);
+  background: rgb(var(--surface-2-rgb) / 0.15);
   box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
 }
 
 .search-input::placeholder {
-  color: rgba(255, 255, 255, 0.6);
+  color: rgb(var(--text-rgb) / 0.6);
 }
 
 .checkbox-container {
   max-height: 160px;
   overflow-y: auto;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgb(var(--text-rgb) / 0.09);
   border-radius: 8px;
   background: rgba(0, 0, 0, 0.2);
 }
@@ -162,7 +162,7 @@
   padding: 0.75rem 1rem;
   cursor: pointer;
   transition: background-color 0.2s ease;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgb(var(--text-rgb) / 0.03);
 }
 
 .checkbox-label:last-child {
@@ -170,27 +170,27 @@
 }
 
 .checkbox-label:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgb(var(--surface-2-rgb) / 0.1);
 }
 
 .checkbox-label input[type="checkbox"] {
   margin-right: 0.75rem;
   width: 16px;
   height: 16px;
-  accent-color: #4a90e2;
+  accent-color: var(--accent);
   cursor: pointer;
 }
 
 .checkbox-text {
   font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.9);
+  color: rgb(var(--text-rgb) / 0.9);
   user-select: none;
 }
 
 .no-options {
   padding: 1.5rem;
   text-align: center;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgb(var(--text-rgb) / 0.6);
   font-style: italic;
   font-size: 0.9rem;
 }
@@ -203,16 +203,16 @@
 }
 
 .range-section {
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgb(var(--text-rgb) / 0.09);
   border-radius: 12px;
   padding: 1.8rem;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgb(var(--surface-2-rgb) / 0.05);
   transition: all 0.3s ease;
 }
 
 .range-section:hover {
-  border-color: rgba(255, 255, 255, 0.25);
-  background: rgba(255, 255, 255, 0.08);
+  border-color: rgb(var(--text-rgb) / 0.15);
+  background: rgb(var(--surface-2-rgb) / 0.08);
   transform: translateY(-2px);
 }
 
@@ -220,9 +220,9 @@
   margin: 0 0 1.5rem 0;
   font-size: 1.1rem;
   font-weight: 600;
-  color: #fff;
+  color: var(--text);
   text-align: center;
-  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 2px solid rgb(var(--text-rgb) / 0.06);
   padding-bottom: 0.8rem;
 }
 
@@ -239,7 +239,7 @@
   display: block;
   margin-bottom: 0.6rem;
   font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgb(var(--text-rgb) / 0.8);
   text-align: center;
   font-weight: 500;
 }
@@ -247,7 +247,7 @@
 .range-slider {
   width: 100%;
   height: 8px;
-  background: rgba(255, 255, 255, 0.2);
+  background: rgb(var(--surface-2-rgb) / 0.2);
   border-radius: 4px;
   outline: none;
   transition: all 0.3s ease;
@@ -260,37 +260,37 @@
   appearance: none;
   width: 20px;
   height: 20px;
-  background: #4a90e2;
+  background: var(--accent);
   border-radius: 50%;
   cursor: pointer;
-  border: 2px solid white;
+  border: 2px solid var(--line-strong);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
   transition: all 0.3s ease;
 }
 
 .range-slider::-webkit-slider-thumb:hover {
-  background: #3a7bc8;
+  background: var(--accent);
   transform: scale(1.1);
 }
 
 .range-slider::-moz-range-thumb {
   width: 20px;
   height: 20px;
-  background: #4a90e2;
+  background: var(--accent);
   border-radius: 50%;
   cursor: pointer;
-  border: 2px solid white;
+  border: 2px solid var(--line-strong);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
   transition: all 0.3s ease;
 }
 
 .range-slider::-moz-range-thumb:hover {
-  background: #3a7bc8;
+  background: var(--accent);
   transform: scale(1.1);
 }
 
 .range-slider::-moz-range-track {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgb(var(--surface-2-rgb) / 0.2);
   border-radius: 4px;
   height: 8px;
 }
@@ -309,7 +309,7 @@
 .range-input-group label {
   margin-bottom: 0.6rem;
   font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgb(var(--text-rgb) / 0.8);
   text-align: center;
   font-weight: 500;
 }
@@ -317,10 +317,10 @@
 .range-input {
   width: 100%;
   padding: 0.75rem 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  border: 1px solid rgb(var(--text-rgb) / 0.18);
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.1);
-  color: white;
+  background: rgb(var(--surface-2-rgb) / 0.1);
+  color: var(--text);
   font-size: 0.9rem;
   transition: all 0.3s ease;
   box-sizing: border-box;
@@ -329,8 +329,8 @@
 
 .range-input:focus {
   outline: none;
-  border-color: rgba(255, 255, 255, 0.5);
-  background: rgba(255, 255, 255, 0.15);
+  border-color: rgb(var(--text-rgb) / 0.3);
+  background: rgb(var(--surface-2-rgb) / 0.15);
   box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
 }
 
@@ -339,32 +339,32 @@
   display: flex;
   justify-content: center;
   padding-top: 1rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid rgb(var(--text-rgb) / 0.06);
 }
 
 .filter-search-btn {
-  background: linear-gradient(135deg, #4a90e2, #357abd);
-  color: white;
+  background: linear-gradient(135deg, var(--accent), var(--accent));
+  color: var(--text);
   border: none;
   padding: 1rem 2.5rem;
-  border-radius: 8px;
+  border-radius: var(--pill);
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
   min-width: 200px;
-  box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3);
+  box-shadow: 0 4px 15px rgb(var(--accent-rgb) / 0.3);
 }
 
 .filter-search-btn:hover:not(:disabled) {
-  background: linear-gradient(135deg, #357abd, #2868a3);
+  background: linear-gradient(135deg, var(--accent), var(--accent));
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(74, 144, 226, 0.4);
+  box-shadow: 0 6px 20px rgb(var(--accent-rgb) / 0.4);
 }
 
 .filter-search-btn:disabled {
-  background: rgba(255, 255, 255, 0.1);
-  color: rgba(255, 255, 255, 0.5);
+  background: rgb(var(--surface-2-rgb) / 0.1);
+  color: rgb(var(--text-rgb) / 0.5);
   cursor: not-allowed;
   transform: none;
   box-shadow: none;
@@ -378,19 +378,19 @@
 
 .checkbox-container::-webkit-scrollbar-track,
 .filter-bar::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgb(var(--surface-2-rgb) / 0.1);
   border-radius: 4px;
 }
 
 .checkbox-container::-webkit-scrollbar-thumb,
 .filter-bar::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.3);
+  background: rgb(var(--surface-2-rgb) / 0.3);
   border-radius: 4px;
 }
 
 .checkbox-container::-webkit-scrollbar-thumb:hover,
 .filter-bar::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.5);
+  background: rgb(var(--surface-2-rgb) / 0.5);
 }
 
 /* Responsive design */

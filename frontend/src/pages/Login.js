@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import API_URL from '../config/api';
 import './Login.css';
+import { saveSession, startDemo } from '../auth/session';
 
 const Login = () => {
   const navigate = useNavigate();
@@ -29,22 +30,7 @@ const Login = () => {
       const data = await res.json();
 
       if (data.success) {
-        // Store authentication token (this is what BookCard checks for)
-        if (data.token) {
-          localStorage.setItem('token', data.token);
-          // Alternative: localStorage.setItem('authToken', data.token);
-        }
-        
-        // Store user data (this is what BookCard checks for)
-        if (data.user) {
-          localStorage.setItem('user', JSON.stringify(data.user));
-          // Alternative: localStorage.setItem('userData', JSON.stringify(data.user));
-        }
-        
-        // Keep your existing logic for IndividualBook compatibility
-        localStorage.setItem('loggedIn', 'true');
-        localStorage.setItem('userId', data.user.id);
-
+        saveSession(data);
         navigate('/');
       } else {
         setMessage(data.message || 'Login failed');
@@ -60,7 +46,9 @@ const Login = () => {
   return (
     <div className="login-wrapper">
       <div className="login-container">
-        <h2>Login to LitLoom</h2>
+        <Link to="/" className="auth-logo">LitLoom<span>.</span></Link>
+        <h2>Sign in to LitLoom</h2>
+        <p className="auth-sub">Welcome back. Pick up where you left off.</p>
         {message && <div className="login-message">{message}</div>}
 
         <form onSubmit={handleLogin}>
@@ -84,25 +72,28 @@ const Login = () => {
             required
           />
 
-          <div style={{ textAlign: 'right', fontSize: '0.85rem', marginTop: '-0.5rem', marginBottom: '0.5rem' }}>
-            <label style={{ cursor: 'pointer' }}>
+          <div className="password-toggle">
+            <label>
               <input
                 type="checkbox"
                 checked={showPassword}
                 onChange={() => setShowPassword(!showPassword)}
-                style={{ marginRight: '0.3rem' }}
               />
               Show password
             </label>
           </div>
 
           <button type="submit" disabled={loading}>
-            {loading ? 'Logging in...' : 'Login'}
+            {loading ? 'Signing in...' : 'Sign in'}
           </button>
         </form>
 
         <button className="switch-btn" onClick={() => navigate('/signup')}>
           Don't have an account? Sign up
+        </button>
+        <div className="auth-divider"><span>or</span></div>
+        <button className="demo-btn" type="button" onClick={async () => { await startDemo(); navigate('/'); }}>
+          Explore with the demo account
         </button>
       </div>
     </div>

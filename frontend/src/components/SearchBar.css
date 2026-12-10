@@ -1,55 +1,73 @@
-.search-bar {
+/* Search: one pill with the button inside. Selectors start with .search-bar twice-qualified
+   so page stylesheets can't resize it. */
+.search-bar.search-bar {
+  position: relative;
   display: flex;
   align-items: center;
-  margin: 2rem auto;
-  max-width: 500px;
-  gap: 0.5rem;
+  width: 100%;
+  max-width: 420px;
+  height: 38px;
+  margin: 0;
+  padding: 0 4px 0 14px;
+  box-sizing: border-box;
+  border-radius: var(--pill);
+  border: 1px solid var(--line);
+  background: rgb(var(--surface-rgb) / 0.8);
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+.search-bar.search-bar:focus-within {
+  border-color: rgb(var(--accent-rgb) / 0.6);
+  background: var(--surface);
+  box-shadow: 0 0 0 4px rgb(var(--accent-rgb) / 0.12);
 }
 
-.search-input {
+.search-bar.search-bar .search-input {
   flex: 1;
-  padding: 0.7rem 1rem;
-  font-size: 1rem;
-  border-radius: 8px;
-  border: none;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1;
   outline: none;
-  background: rgba(255, 255, 255, 0.15);
-  color: white;
-  backdrop-filter: blur(8px);
+  box-shadow: none;
+  transform: none;
+  text-overflow: ellipsis;
 }
+.search-bar.search-bar .search-input::placeholder { color: var(--muted); opacity: 1; }
+.search-bar.search-bar .search-input:focus { transform: none; box-shadow: none; background: transparent; }
 
-.search-input::placeholder {
-  color: rgba(255, 255, 255, 0.6);
-}
-
-.search-input.loading {
-  background-image: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+.search-bar.search-bar .search-input.loading {
+  background: linear-gradient(90deg, transparent 0%, rgb(var(--accent-rgb) / 0.12) 50%, transparent 100%);
   background-size: 200px 100%;
-  background-repeat: no-repeat;
-  animation: loading 1.5s infinite;
+  animation: shimmer 1.4s infinite;
 }
-
-@keyframes loading {
+@keyframes shimmer {
   0% { background-position: -200px 0; }
   100% { background-position: calc(200px + 100%) 0; }
 }
 
-.search-button {
-  padding: 0.7rem 1.2rem;
-  font-size: 1rem;
-  border-radius: 8px;
-  border: none;
-  background-color: white;
-  color: #2c5364;
+.search-bar.search-bar .search-button {
+  flex: none;
+  height: 30px;
+  margin: 0;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--pill);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 13px;
+  font-weight: 700;
   cursor: pointer;
-  transition: 0.3s ease;
+  transition: filter 0.2s, opacity 0.2s;
 }
+.search-bar.search-bar .search-button:hover { filter: brightness(1.08); }
+.search-bar.search-bar .search-button:disabled { opacity: 0.45; cursor: default; filter: none; }
 
-.search-button:hover {
-  background-color: #f0f0f0;
-}
-
-.search-button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
+@media (max-width: 760px) {
+  .search-bar.search-bar { max-width: none; height: 40px; }
 }

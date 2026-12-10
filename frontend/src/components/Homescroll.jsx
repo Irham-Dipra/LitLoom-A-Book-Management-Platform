@@ -17,6 +17,9 @@ function Homescroll({ title, books }) {
     }
   };
 
+  // Don't show a section with no books (title and arrows over an empty row).
+  if (!books || books.length === 0) return null;
+
   return (
     <div className="book-section">
       <h2 className="section-title">{title}</h2>

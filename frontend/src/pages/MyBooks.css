@@ -1,123 +1,123 @@
 /* src/pages/MyBooks.css */
-.mybooks-container {
+.page-mybooks .mybooks-container {
   min-height: 100vh;
-  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-  color: white;
+  background: linear-gradient(135deg, var(--surface), var(--surface-2), var(--surface-3));
+  color: var(--text);
 }
 
 /* Container for filter bar - positioned right after navbar */
-.filter-container {
+.page-mybooks .filter-container {
   width: 100%;
   z-index: 999;
 }
 
-.mybooks-content {
+.page-mybooks .mybooks-content {
   max-width: 1400px;
   margin: 0 auto;
   padding: 2rem;
 }
 
-.mybooks-header {
+.page-mybooks .mybooks-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 2rem;
   padding-bottom: 1rem;
-  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 2px solid rgb(var(--text-rgb) / 0.06);
 }
 
-.mybooks-header h1 {
+.page-mybooks .mybooks-header h1 {
   font-size: 2.5rem;
   font-weight: 700;
   margin: 0;
-  color: white;
+  color: var(--text);
 }
 
-.mybooks-actions {
+.page-mybooks .mybooks-actions {
   display: flex;
   gap: 1rem;
   align-items: center;
 }
 
-.mybooks-actions button {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  color: white;
+.page-mybooks .mybooks-actions button {
+  background: rgb(var(--surface-2-rgb) / 0.1);
+  border: 1px solid rgb(var(--text-rgb) / 0.18);
+  color: var(--text);
   padding: 0.5rem 1rem;
-  border-radius: 8px;
+  border-radius: var(--pill);
   cursor: pointer;
   transition: all 0.3s ease;
   font-size: 0.9rem;
 }
 
-.mybooks-actions button:hover {
-  background: rgba(255, 255, 255, 0.2);
+.page-mybooks .mybooks-actions button:hover {
+  background: rgb(var(--surface-2-rgb) / 0.2);
   transform: translateY(-1px);
 }
 
-.view-toggle {
+.page-mybooks .view-toggle {
   display: flex;
   gap: 0.5rem;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgb(var(--surface-2-rgb) / 0.1);
   border-radius: 8px;
   padding: 0.2rem;
 }
 
-.view-btn {
+.page-mybooks .view-btn {
   background: transparent !important;
   border: none !important;
   padding: 0.5rem !important;
-  border-radius: 6px !important;
+  border-radius: var(--pill);
   font-size: 1.2rem !important;
   transform: none !important;
 }
 
-.view-btn.active {
-  background: rgba(255, 255, 255, 0.3) !important;
+.page-mybooks .view-btn.active {
+  background: rgb(var(--surface-2-rgb) / 0.3) !important;
 }
 
-.mybooks-main {
+.page-mybooks .mybooks-main {
   display: grid;
   grid-template-columns: 250px 1fr;
   gap: 2rem;
   align-items: start;
 }
 
-.mybooks-sidebar {
-  background: rgba(255, 255, 255, 0.05);
+.page-mybooks .mybooks-sidebar {
+  background: rgb(var(--surface-2-rgb) / 0.05);
   border-radius: 12px;
   padding: 1.5rem;
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgb(var(--text-rgb) / 0.06);
 }
 
-.mybooks-sidebar h3 {
+.page-mybooks .mybooks-sidebar h3 {
   font-size: 1.2rem;
   margin-bottom: 1rem;
-  color: white;
+  color: var(--text);
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.edit-shelves-btn {
+.page-mybooks .edit-shelves-btn {
   background: transparent;
   border: none;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgb(var(--text-rgb) / 0.6);
   cursor: pointer;
   font-size: 0.9rem;
   transition: color 0.3s ease;
 }
 
-.edit-shelves-btn:hover {
-  color: white;
+.page-mybooks .edit-shelves-btn:hover {
+  color: var(--text);
 }
 
-.shelf-list {
+.page-mybooks .shelf-list {
   margin-bottom: 2rem;
 }
 
-.shelf-item {
+.page-mybooks .shelf-item {
   padding: 0.7rem 1rem;
   cursor: pointer;
   border-radius: 6px;
@@ -128,106 +128,101 @@
   align-items: center;
 }
 
-.shelf-item:hover {
-  background: rgba(255, 255, 255, 0.1);
+.page-mybooks .shelf-item:hover {
+  background: rgb(var(--surface-2-rgb) / 0.1);
 }
 
-.shelf-item.active {
-  background: rgba(255, 255, 255, 0.2);
-  border-left: 3px solid white;
+.page-mybooks .shelf-item.active {
+  background: rgb(var(--surface-2-rgb) / 0.2);
+  border-left: 3px solid var(--line-strong);
 }
 
-.add-shelf-btn {
+.page-mybooks .add-shelf-btn {
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  color: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgb(var(--text-rgb) / 0.18);
+  color: rgb(var(--text-rgb) / 0.8);
   padding: 0.5rem 1rem;
-  border-radius: 6px;
+  border-radius: var(--pill);
   cursor: pointer;
   transition: all 0.3s ease;
   font-size: 0.9rem;
   width: 100%;
 }
 
-.add-shelf-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: white;
+.page-mybooks .add-shelf-btn:hover {
+  background: rgb(var(--surface-2-rgb) / 0.1);
+  color: var(--text);
 }
 
-.activity-section,
-.tools-section {
+.page-mybooks .activity-section, .page-mybooks .tools-section {
   margin-top: 2rem;
 }
 
-.activity-list,
-.tools-list {
+.page-mybooks .activity-list, .page-mybooks .tools-list {
   list-style: none;
   padding: 0;
   margin: 0;
 }
 
-.activity-list li,
-.tools-list li {
+.page-mybooks .activity-list li, .page-mybooks .tools-list li {
   margin-bottom: 0.5rem;
 }
 
-.activity-list a,
-.tools-list a {
-  color: rgba(255, 255, 255, 0.8);
+.page-mybooks .activity-list a, .page-mybooks .tools-list a {
+  color: rgb(var(--text-rgb) / 0.8);
   text-decoration: none;
   transition: color 0.3s ease;
   font-size: 0.9rem;
 }
 
-.activity-list a:hover,
-.tools-list a:hover {
-  color: white;
+.page-mybooks .activity-list a:hover, .page-mybooks .tools-list a:hover {
+  color: var(--text);
 }
 
-.mybooks-main-content {
-  background: rgba(255, 255, 255, 0.05);
+.page-mybooks .mybooks-main-content {
+  background: rgb(var(--surface-2-rgb) / 0.05);
   border-radius: 12px;
   padding: 1.5rem;
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgb(var(--text-rgb) / 0.06);
 }
 
-.books-controls {
+.page-mybooks .books-controls {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 1.5rem;
   padding-bottom: 1rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgb(var(--text-rgb) / 0.06);
 }
 
-.controls-left {
+.page-mybooks .controls-left {
   display: flex;
   align-items: center;
   gap: 1rem;
   font-size: 0.9rem;
 }
 
-.controls-left select {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  color: white;
+.page-mybooks .controls-left select {
+  background: rgb(var(--surface-2-rgb) / 0.1);
+  border: 1px solid rgb(var(--text-rgb) / 0.18);
+  color: var(--text);
   padding: 0.3rem 0.5rem;
   border-radius: 4px;
   font-size: 0.9rem;
 }
 
-.controls-left select option {
-  background: #2c5364;
-  color: white;
+.page-mybooks .controls-left select option {
+  background: var(--surface-3);
+  color: var(--text);
 }
 
-.sort-order {
+.page-mybooks .sort-order {
   display: flex;
   gap: 1rem;
 }
 
-.sort-order label {
+.page-mybooks .sort-order label {
   display: flex;
   align-items: center;
   gap: 0.3rem;
@@ -235,82 +230,82 @@
   font-size: 0.9rem;
 }
 
-.sort-order input[type="radio"] {
-  accent-color: white;
+.page-mybooks .sort-order input[type="radio"] {
+  accent-color: var(--text);
 }
 
-.rss-btn {
+.page-mybooks .rss-btn {
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  color: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgb(var(--text-rgb) / 0.18);
+  color: rgb(var(--text-rgb) / 0.8);
   padding: 0.5rem;
-  border-radius: 6px;
+  border-radius: var(--pill);
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
-.rss-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: white;
+.page-mybooks .rss-btn:hover {
+  background: rgb(var(--surface-2-rgb) / 0.1);
+  color: var(--text);
 }
 
-.no-books-message {
+.page-mybooks .no-books-message {
   text-align: center;
   padding: 3rem;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgb(var(--text-rgb) / 0.8);
 }
 
-.no-books-message button {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  color: white;
+.page-mybooks .no-books-message button {
+  background: rgb(var(--surface-2-rgb) / 0.1);
+  border: 1px solid rgb(var(--text-rgb) / 0.18);
+  color: var(--text);
   padding: 0.7rem 1.5rem;
-  border-radius: 8px;
+  border-radius: var(--pill);
   cursor: pointer;
   transition: all 0.3s ease;
   margin-top: 1rem;
 }
 
-.no-books-message button:hover {
-  background: rgba(255, 255, 255, 0.2);
+.page-mybooks .no-books-message button:hover {
+  background: rgb(var(--surface-2-rgb) / 0.2);
 }
 
-.books-table-container {
+.page-mybooks .books-table-container {
   overflow-x: auto;
 }
 
-.books-table {
+.page-mybooks .books-table {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.9rem;
 }
 
-.books-table th {
-  background: rgba(255, 255, 255, 0.1);
-  color: white;
+.page-mybooks .books-table th {
+  background: rgb(var(--surface-2-rgb) / 0.1);
+  color: var(--text);
   padding: 0.8rem;
   text-align: left;
   font-weight: 600;
-  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 2px solid rgb(var(--text-rgb) / 0.06);
   cursor: pointer;
   transition: background 0.3s ease;
 }
 
-.books-table th:hover {
-  background: rgba(255, 255, 255, 0.15);
+.page-mybooks .books-table th:hover {
+  background: rgb(var(--surface-2-rgb) / 0.15);
 }
 
-.books-table td {
+.page-mybooks .books-table td {
   padding: 1rem 0.8rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgb(var(--text-rgb) / 0.06);
   vertical-align: top;
 }
 
-.book-row:hover {
-  background: rgba(255, 255, 255, 0.03);
+.page-mybooks .book-row:hover {
+  background: rgb(var(--surface-2-rgb) / 0.03);
 }
 
-.book-cover img {
+.page-mybooks .book-cover img {
   width: 50px;
   height: 70px;
   object-fit: cover;
@@ -319,78 +314,78 @@
   transition: transform 0.3s ease;
 }
 
-.book-cover img:hover {
+.page-mybooks .book-cover img:hover {
   transform: scale(1.05);
 }
 
-.book-title a {
-  color: rgba(255, 255, 255, 0.9);
+.page-mybooks .book-title a {
+  color: rgb(var(--text-rgb) / 0.9);
   text-decoration: none;
   font-weight: 500;
   transition: color 0.3s ease;
 }
 
-.book-title a:hover {
-  color: white;
+.page-mybooks .book-title a:hover {
+  color: var(--text);
 }
 
-.book-author {
-  color: rgba(255, 255, 255, 0.7);
+.page-mybooks .book-author {
+  color: rgb(var(--text-rgb) / 0.7);
 }
 
-.rating-stars {
+.page-mybooks .rating-stars {
   display: flex;
   gap: 0.1rem;
   margin-bottom: 0.2rem;
 }
 
-.star {
-  color: rgba(255, 255, 255, 0.3);
+.page-mybooks .star {
+  color: rgb(var(--text-rgb) / 0.3);
   font-size: 1rem;
 }
 
-.star.filled {
-  color: #ffd700;
+.page-mybooks .star.filled {
+  color: var(--star);
 }
 
-.rating-text {
+.page-mybooks .rating-text {
   font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgb(var(--text-rgb) / 0.6);
 }
 
-.shelf-tag {
-  background: rgba(255, 255, 255, 0.1);
-  color: white;
+.page-mybooks .shelf-tag {
+  background: rgb(var(--surface-2-rgb) / 0.1);
+  color: var(--text);
   padding: 0.2rem 0.6rem;
   border-radius: 4px;
   font-size: 0.8rem;
   margin-right: 0.5rem;
 }
 
-.edit-shelf-btn {
+.page-mybooks .edit-shelf-btn {
   background: transparent;
   border: none;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgb(var(--text-rgb) / 0.6);
   cursor: pointer;
   font-size: 0.8rem;
   transition: color 0.3s ease;
 }
 
-.edit-shelf-btn:hover {
-  color: white;
+.page-mybooks .edit-shelf-btn:hover {
+  color: var(--text);
 }
 
 /* Shelf editing dropdown styles */
-.shelf-edit-dropdown {
+.page-mybooks .shelf-edit-dropdown {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-.shelf-edit-dropdown select {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  color: white;
+.page-mybooks .shelf-edit-dropdown select {
+  background: rgb(var(--surface-2-rgb) / 0.1);
+  border: 1px solid rgb(var(--text-rgb) / 0.18);
+  color: var(--text);
   padding: 4px 8px;
   border-radius: 4px;
   font-size: 0.8rem;
@@ -398,24 +393,24 @@
   transition: all 0.2s ease;
 }
 
-.shelf-edit-dropdown select:focus {
+.page-mybooks .shelf-edit-dropdown select:focus {
   outline: none;
-  border-color: #4cc9f0;
-  box-shadow: 0 0 0 2px rgba(76, 201, 240, 0.2);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgb(var(--accent-rgb) / 0.2);
 }
 
-.shelf-edit-dropdown select option {
-  background: #2c5364;
-  color: white;
+.page-mybooks .shelf-edit-dropdown select option {
+  background: var(--surface-3);
+  color: var(--text);
   padding: 4px;
 }
 
-.cancel-edit-btn {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  color: white;
+.page-mybooks .cancel-edit-btn {
+  background: rgb(var(--surface-2-rgb) / 0.1);
+  border: 1px solid rgb(var(--text-rgb) / 0.18);
+  color: var(--text);
   padding: 2px 6px;
-  border-radius: 4px;
+  border-radius: var(--pill);
   cursor: pointer;
   font-size: 0.9rem;
   transition: all 0.2s ease;
@@ -426,95 +421,92 @@
   height: 20px;
 }
 
-.cancel-edit-btn:hover {
-  background: rgba(255, 255, 255, 0.2);
-  border-color: #ff6b6b;
-  color: #ff6b6b;
+.page-mybooks .cancel-edit-btn:hover {
+  background: rgb(var(--surface-2-rgb) / 0.2);
+  border-color: var(--danger);
+  color: var(--danger);
 }
 
-.shelf-display {
+.page-mybooks .shelf-display {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-.book-review a {
-  color: rgba(255, 255, 255, 0.8);
+.page-mybooks .book-review a {
+  color: rgb(var(--text-rgb) / 0.8);
   text-decoration: none;
   font-size: 0.9rem;
   transition: color 0.3s ease;
 }
 
-.book-review a:hover {
-  color: white;
+.page-mybooks .book-review a:hover {
+  color: var(--text);
 }
 
-.write-review-btn {
+.page-mybooks .write-review-btn {
   background: none;
   border: none;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgb(var(--text-rgb) / 0.8);
   font-size: 0.9rem;
   cursor: pointer;
   transition: color 0.3s ease;
-  font-family: inherit;
   padding: 0;
 }
 
-.write-review-btn:hover {
-  color: white;
+.page-mybooks .write-review-btn:hover {
+  color: var(--text);
 }
 
-.date-read,
-.date-added {
-  color: rgba(255, 255, 255, 0.7);
+.page-mybooks .date-read, .page-mybooks .date-added {
+  color: rgb(var(--text-rgb) / 0.7);
   font-size: 0.9rem;
 }
 
-.edit-actions {
+.page-mybooks .edit-actions {
   display: flex;
   gap: 0.5rem;
   margin-top: 0.5rem;
 }
 
-.edit-btn,
-.remove-btn {
+.page-mybooks .edit-btn, .page-mybooks .remove-btn {
   background: transparent;
   border: none;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgb(var(--text-rgb) / 0.6);
   cursor: pointer;
   font-size: 0.8rem;
   transition: color 0.3s ease;
 }
 
-.edit-btn:hover {
-  color: white;
+.page-mybooks .edit-btn:hover {
+  color: var(--text);
 }
 
-.remove-btn:hover {
-  color: #ff6b6b;
+.page-mybooks .remove-btn:hover {
+  color: var(--danger);
 }
 
-.loading-spinner {
+.page-mybooks .loading-spinner {
   display: flex;
   justify-content: center;
   align-items: center;
   height: 50vh;
   font-size: 1.2rem;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgb(var(--text-rgb) / 0.8);
 }
 
-.user-rating-container {
+.page-mybooks .user-rating-container {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-.remove-rating-btn {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  color: white;
+.page-mybooks .remove-rating-btn {
+  background: rgb(var(--surface-2-rgb) / 0.1);
+  border: 1px solid rgb(var(--text-rgb) / 0.18);
+  color: var(--text);
   padding: 2px 6px;
-  border-radius: 4px;
+  border-radius: var(--pill);
   cursor: pointer;
   font-size: 0.9rem;
   transition: all 0.2s ease;
@@ -526,81 +518,80 @@
   opacity: 0.7;
 }
 
-.remove-rating-btn:hover {
-  background: rgba(255, 255, 255, 0.2);
-  border-color: #ff6b6b;
-  color: #ff6b6b;
+.page-mybooks .remove-rating-btn:hover {
+  background: rgb(var(--surface-2-rgb) / 0.2);
+  border-color: var(--danger);
+  color: var(--danger);
   opacity: 1;
 }
 
 /* Responsive Design */
 @media (max-width: 1200px) {
-  .mybooks-main {
+  .page-mybooks .mybooks-main {
     grid-template-columns: 220px 1fr;
   }
 }
 
 @media (max-width: 768px) {
-  .mybooks-content {
+  .page-mybooks .mybooks-content {
     padding: 1rem;
   }
   
-  .mybooks-main {
+  .page-mybooks .mybooks-main {
     grid-template-columns: 1fr;
     gap: 1rem;
   }
   
-  .mybooks-header {
+  .page-mybooks .mybooks-header {
     flex-direction: column;
     gap: 1rem;
     align-items: flex-start;
   }
   
-  .mybooks-header h1 {
+  .page-mybooks .mybooks-header h1 {
     font-size: 2rem;
   }
   
-  .mybooks-actions {
+  .page-mybooks .mybooks-actions {
     flex-wrap: wrap;
     gap: 0.5rem;
   }
   
-  .books-controls {
+  .page-mybooks .books-controls {
     flex-direction: column;
     gap: 1rem;
     align-items: flex-start;
   }
   
-  .controls-left {
+  .page-mybooks .controls-left {
     flex-wrap: wrap;
     gap: 0.5rem;
   }
   
-  .books-table {
+  .page-mybooks .books-table {
     font-size: 0.8rem;
   }
   
-  .books-table th,
-  .books-table td {
+  .page-mybooks .books-table th, .page-mybooks .books-table td {
     padding: 0.5rem 0.3rem;
   }
   
-  .book-cover img {
+  .page-mybooks .book-cover img {
     width: 40px;
     height: 55px;
   }
 }
 
 @media (max-width: 480px) {
-  .mybooks-content {
+  .page-mybooks .mybooks-content {
     padding: 0.5rem;
   }
   
-  .mybooks-header h1 {
+  .page-mybooks .mybooks-header h1 {
     font-size: 1.5rem;
   }
   
-  .mybooks-actions button {
+  .page-mybooks .mybooks-actions button {
     padding: 0.4rem 0.8rem;
     font-size: 0.8rem;
   }

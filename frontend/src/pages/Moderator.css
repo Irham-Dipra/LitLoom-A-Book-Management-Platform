@@ -1,25 +1,24 @@
 /* src/components/Moderator.css */
-.moderator-dashboard {
+:is(.page-moderator, .page-moderator-books) .moderator-dashboard {
   max-width: 1400px;
   margin: 0 auto;
   padding: 20px;
-  font-family: 'Arial', sans-serif;
-  background: #0f1419;
+  background: var(--bg);
   min-height: 100vh;
-  color: white;
+  color: var(--text);
 }
 
 /* Profile Header Section */
-.moderator-profile-section {
-  background: #1a1f24;
-  border-bottom: 1px solid #2d3748;
+:is(.page-moderator, .page-moderator-books) .moderator-profile-section {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
   padding: 20px;
   margin-bottom: 30px;
   border-radius: 12px;
-  border: 1px solid #2d3748;
+  border: 1px solid var(--line);
 }
 
-.moderator-profile-container {
+:is(.page-moderator, .page-moderator-books) .moderator-profile-container {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -27,59 +26,55 @@
   margin: 0 auto;
 }
 
-.moderator-profile-left {
+:is(.page-moderator, .page-moderator-books) .moderator-profile-left {
   display: flex;
   align-items: center;
   gap: 15px;
 }
 
-.moderator-profile-picture {
+:is(.page-moderator, .page-moderator-books) .moderator-profile-picture {
   width: 80px;
   height: 80px;
   border-radius: 50%;
-  border: 3px solid #2d3748;
+  border: 3px solid var(--line);
   overflow: hidden;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent) 100%);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.moderator-profile-picture img {
+:is(.page-moderator, .page-moderator-books) .moderator-profile-picture img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.moderator-profile-initials {
+:is(.page-moderator, .page-moderator-books) .moderator-profile-initials {
   font-size: 2rem;
   font-weight: bold;
-  color: white;
+  color: var(--text);
 }
 
-.moderator-profile-info h2 {
+:is(.page-moderator, .page-moderator-books) .moderator-profile-info h2 {
   font-size: 1.8rem;
   margin: 0 0 5px 0;
-  color: white;
+  color: var(--text);
 }
 
-.moderator-profile-info .username {
+:is(.page-moderator, .page-moderator-books) .moderator-profile-info .username {
   font-size: 1rem;
-  color: #a0aec0;
+  color: var(--accent);
   margin: 0;
 }
 
-.moderator-profile-right h1 {
+:is(.page-moderator, .page-moderator-books) .moderator-profile-right h1 {
   font-size: 2.2rem;
-  color: white;
+  color: var(--text);
   margin: 0;
-  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
 }
 
-.moderator-header {
+:is(.page-moderator, .page-moderator-books) .moderator-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -91,38 +86,38 @@
   margin: 0 auto 30px auto;
 }
 
-.moderator-header h1 {
-  color: white;
+:is(.page-moderator, .page-moderator-books) .moderator-header h1 {
+  color: var(--text);
   font-size: 2.5rem;
   margin: 0;
 }
 
-.logout-btn {
-  background: #e74c3c;
-  color: white;
+:is(.page-moderator, .page-moderator-books) .logout-btn {
+  background: var(--danger);
+  color: var(--text);
   border: none;
   padding: 10px 20px;
-  border-radius: 5px;
+  border-radius: var(--pill);
   cursor: pointer;
   font-size: 1rem;
   font-weight: 600;
   transition: background-color 0.3s ease;
 }
 
-.logout-btn:hover {
-  background: #c0392b;
+:is(.page-moderator, .page-moderator-books) .logout-btn:hover {
+  background: var(--danger);
 }
 
-.moderator-dashboard p {
+:is(.page-moderator, .page-moderator-books) .moderator-dashboard p {
   text-align: center;
-  color: #a0aec0;
+  color: var(--accent);
   margin-bottom: 30px;
   font-size: 1.1rem;
   max-width: 1200px;
   margin: 0 auto 30px auto;
 }
 
-.dashboard-content {
+:is(.page-moderator, .page-moderator-books) .dashboard-content {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 20px;
@@ -131,31 +126,31 @@
   margin: 30px auto 0 auto;
 }
 
-.dashboard-card {
-  background: #1a1f24;
+:is(.page-moderator, .page-moderator-books) .dashboard-card {
+  background: var(--surface);
   border-radius: 10px;
   padding: 25px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  border: 1px solid #2d3748;
+  border: 1px solid var(--line);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   cursor: pointer;
 }
 
-.dashboard-card:hover {
+:is(.page-moderator, .page-moderator-books) .dashboard-card:hover {
   transform: translateY(-5px);
   box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
 }
 
-.dashboard-card h3 {
-  color: white;
+:is(.page-moderator, .page-moderator-books) .dashboard-card h3 {
+  color: var(--text);
   margin-bottom: 15px;
   font-size: 1.3rem;
-  border-bottom: 2px solid #3498db;
+  border-bottom: 2px solid var(--accent);
   padding-bottom: 10px;
 }
 
-.dashboard-card p {
-  color: #a0aec0;
+:is(.page-moderator, .page-moderator-books) .dashboard-card p {
+  color: var(--accent);
   margin: 0;
   text-align: left;
   font-size: 1rem;
@@ -164,20 +159,20 @@
 
 /* Responsive design */
 @media (max-width: 768px) {
-  .moderator-dashboard {
+  :is(.page-moderator, .page-moderator-books) .moderator-dashboard {
     padding: 15px;
   }
   
-  .moderator-dashboard h1 {
+  :is(.page-moderator, .page-moderator-books) .moderator-dashboard h1 {
     font-size: 2rem;
   }
   
-  .dashboard-content {
+  :is(.page-moderator, .page-moderator-books) .dashboard-content {
     grid-template-columns: 1fr;
     gap: 15px;
   }
   
-  .dashboard-card {
+  :is(.page-moderator, .page-moderator-books) .dashboard-card {
     padding: 20px;
   }
 }

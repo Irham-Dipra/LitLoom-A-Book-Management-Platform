@@ -4,10 +4,10 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.75rem 1.5rem;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 8px;
-  color: white;
+  background: rgb(var(--surface-2-rgb) / 0.1);
+  border: 1px solid rgb(var(--text-rgb) / 0.18);
+  border-radius: var(--pill);
+  color: var(--text);
   cursor: pointer;
   font-size: 0.9rem;
   font-weight: 500;
@@ -16,19 +16,19 @@
 }
 
 .filter-button:hover {
-  background: rgba(255, 255, 255, 0.2);
-  border-color: rgba(255, 255, 255, 0.5);
+  background: rgb(var(--surface-2-rgb) / 0.2);
+  border-color: rgb(var(--text-rgb) / 0.3);
   transform: translateY(-1px);
 }
 
 .filter-button.active {
-  background: rgba(74, 144, 226, 0.3);
-  border-color: rgba(74, 144, 226, 0.6);
-  color: #4a90e2;
+  background: rgb(var(--accent-rgb) / 0.3);
+  border-color: rgb(var(--accent-rgb) / 0.6);
+  color: var(--accent);
 }
 
 .filter-button.active:hover {
-  background: rgba(74, 144, 226, 0.4);
+  background: rgb(var(--accent-rgb) / 0.4);
 }
 
 .filter-icon {
@@ -43,9 +43,9 @@
   right: -2px;
   width: 8px;
   height: 8px;
-  background: #4a90e2;
+  background: var(--accent);
   border-radius: 50%;
-  border: 2px solid white;
+  border: 2px solid var(--line-strong);
   animation: pulse 2s infinite;
 }
 

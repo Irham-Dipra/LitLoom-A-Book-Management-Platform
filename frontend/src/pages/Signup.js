@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import './Signup.css';
+import { saveSession, startDemo } from '../auth/session';
 import API_URL from '../config/api';
 
 const Signup = () => {
@@ -99,8 +100,7 @@ const Signup = () => {
       const data = await res.json();
 
       if (data.success) {
-        localStorage.setItem('token', data.token);
-        localStorage.setItem('user', JSON.stringify(data.user));
+        saveSession(data);
         navigate('/');
       } else {
         // Handle validation errors from backend
@@ -126,7 +126,9 @@ const Signup = () => {
   return (
     <div className="signup-wrapper">
       <div className="signup-container">
-        <h2>Create Your Account</h2>
+        <Link to="/" className="auth-logo">LitLoom<span>.</span></Link>
+        <h2>Create your account</h2>
+        <p className="auth-sub">Track your reading, rate books and join the community.</p>
         {message && <div className="signup-message">{message}</div>}
 
         <form onSubmit={handleSignup}>
@@ -216,12 +218,16 @@ const Signup = () => {
           </div>
 
           <button type="submit" disabled={loading}>
-            {loading ? 'Creating...' : 'Sign Up'}
+            {loading ? 'Creating...' : 'Create account'}
           </button>
         </form>
 
         <button className="switch-btn" onClick={() => navigate('/login')}>
           Already have an account? Login
+        </button>
+        <div className="auth-divider"><span>or</span></div>
+        <button className="demo-btn" type="button" onClick={async () => { await startDemo(); navigate('/'); }}>
+          Explore with the demo account
         </button>
       </div>
     </div>

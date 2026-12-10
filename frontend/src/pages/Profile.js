@@ -7,6 +7,7 @@ import Navbar from '../components/Navbar';
 import { FilterProvider } from '../contexts/FilterContext';
 import API_URL from '../config/api';
 import { FaBook, FaCalendarAlt, FaStar, FaChartBar, FaBullseye, FaFire, FaUser, FaBookOpen, FaTrophy, FaChartPie } from 'react-icons/fa';
+import { clearSession } from '../auth/session';
 
 const Profile = () => {
   const { userId } = useParams(); // Get userId from URL params
@@ -245,8 +246,7 @@ const Profile = () => {
       console.error('Error during logout:', error);
     }
 
-    localStorage.removeItem('token');
-    localStorage.removeItem('loggedIn');
+    clearSession();
     navigate('/');
     window.location.reload();
   };
@@ -537,7 +537,7 @@ const Profile = () => {
                     <div className="top-items-list">
                       {getTopGenres().map((genre, index) => (
                         <div key={index} className="top-item">
-                          <span className="item-name">{genre.genre}</span>
+                          <span className="item-name">{genre.genre?.trim()}</span>
                           <span className="item-count">{genre.book_count}</span>
                         </div>
                       ))}
@@ -667,7 +667,8 @@ const Profile = () => {
                     <div key={review.id} className="review-card">
                       <div className="profile-review-header">
                         <img 
-                          src={review.cover_image || '/default-book-cover.jpg'} 
+                          src={review.cover_image || '/default-book-cover.svg'}
+                    onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = '/default-book-cover.svg'; }} 
                           alt={review.book_title}
                           className="book-cover-mini"
                         />

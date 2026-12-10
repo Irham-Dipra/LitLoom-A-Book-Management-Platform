@@ -477,7 +477,8 @@ function Browse() {
                 {/* Book Info Section */}
                 <div className="review-book-header">
                   <img 
-                    src={review.cover_image || '/default-book-cover.jpg'} 
+                    src={review.cover_image || '/default-book-cover.svg'}
+                    onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = '/default-book-cover.svg'; }} 
                     alt={review.book_title}
                     className="book-cover-mini"
                     onClick={() => navigate(`/book/${review.book_id}`)}

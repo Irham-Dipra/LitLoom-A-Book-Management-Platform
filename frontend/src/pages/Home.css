@@ -1,178 +1,35 @@
-@keyframes gradientShift {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(15px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.home-hero {
+/* Home and search results share this page frame. Book rows are styled in components/Homescroll.css. */
+:is(.page-home, .page-search) .home-hero {
   min-height: 100vh;
-  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-  background-size: 400% 400%;
-  animation: gradientShift 15s ease infinite;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
   box-sizing: border-box;
 }
 
-.home-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  animation: fadeInUp 1s ease forwards;
-}
+:is(.page-home, .page-search) .filter-container { width: 100%; z-index: 999; }
 
-.home-logo {
-  font-size: 3.5rem;
-  font-weight: bold;
-  color: white;
-  font-family: 'Georgia', serif;
-  letter-spacing: 2px;
-  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5);
-}
-
-.home-login-btn {
-  background: rgba(255, 255, 255, 0.15);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  color: white;
-  padding: 0.6rem 1.5rem;
-  font-size: 1rem;
-  border-radius: 12px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  animation: fadeInUp 1s ease forwards;
-  animation-delay: 0.2s;
-}
-
-.home-login-btn:hover {
-  background: rgba(255, 255, 255, 0.3);
-  transform: scale(1.05);
-}
-
-/* Container for filter bar - positioned right after navbar */
-.filter-container {
-  width: 100%;
-  z-index: 999;
-}
-
-/* Content wrapper with smooth transition */
-.home-content {
-  padding: 2rem;
-  transition: all 0.3s ease;
+:is(.page-home, .page-search) .home-content {
   flex: 1;
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 8px 24px 96px;
+  box-sizing: border-box;
 }
 
-.book-section {
-  margin-top: 3rem;
-}
-
-.section-title {
-  font-size: 2rem;
-  font-weight: 700;
-  color: white;
-  margin-bottom: 1.2rem;
-  animation: fadeInUp 1s ease forwards;
-  animation-delay: 0.4s;
-}
-
-.scroll-container {
-  position: relative;
-}
-
-.book-list {
-  display: flex;
-  gap: 1.4rem;
-  overflow-x: auto;
-  padding-bottom: 1rem;
-  scroll-behavior: smooth;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-.book-list::-webkit-scrollbar {
-  display: none;
-}
-
-.book-list > * {
-  flex: 0 0 auto;
-  opacity: 0;
-  animation-fill-mode: forwards;
-  animation-name: fadeInUp;
-  animation-duration: 0.8s;
-  animation-timing-function: ease;
-  animation-delay: var(--delay);
-}
-
-.scroll-btn {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  background: transparent;
-  border: 2px solid white;
-  color: white;
-  padding: 0.6rem;
-  border-radius: 50%;
-  cursor: pointer;
-  z-index: 10;
-  transition: all 0.3s ease;
-  font-size: 1.2rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.scroll-btn:hover {
-  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-  color: #2c5364;
-  border-color: #2c5364;
-}
-
-.scroll-btn.left {
-  left: -1.5rem;
-}
-
-.scroll-btn.right {
-  right: -1.5rem;
-}
-
-/* No results message styling */
-.no-results-message {
-  color: white;
-  text-align: center;
-  padding: 3rem 2rem;
-  font-size: 1.2rem;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
-  margin: 2rem auto;
+:is(.page-home, .page-search) .no-results-message {
   max-width: 600px;
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  margin: 2rem auto;
+  padding: 3rem 2rem;
+  text-align: center;
+  color: var(--text-2);
+  font-size: 1.05rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background: var(--surface);
 }
 
-/* Responsive adjustments */
-@media (max-width: 768px) {
-  .home-content {
-    padding: 1rem;
-  }
-  
-  .no-results-message {
-    margin: 1rem;
-    padding: 2rem 1rem;
-    font-size: 1rem;
-  }
-  
-  .home-logo {
-    font-size: 2.5rem;
-  }
-  
-  .book-section {
-    margin-top: 2rem;
-  }
+@media (max-width: 760px) {
+  :is(.page-home, .page-search) .home-content { padding: 4px 14px 88px; }
+  :is(.page-home, .page-search) .no-results-message { margin: 1rem 0; padding: 2rem 1rem; font-size: 1rem; }
 }

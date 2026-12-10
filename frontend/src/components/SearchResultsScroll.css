@@ -1,31 +1,39 @@
 /* SearchResultsScroll.css */
 .search-results-section {
-  margin: 40px 0;
-  padding: 0 20px;
+  margin: 32px 0;
+  padding: 0;
 }
 
-.section-title {
-  color: white;
-  font-size: 1.8rem;
+.search-results-section .section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 0 0 16px;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 1.55rem;
   font-weight: 700;
-  margin-bottom: 20px;
+  letter-spacing: -0.025em;
   text-align: left;
-  background: linear-gradient(135deg, #4cc9f0, #7209b7);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+}
+.search-results-section .section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+  transform: translateY(-6px);
 }
 
-.scroll-container {
+.search-results-section .scroll-container {
   position: relative;
   display: flex;
   align-items: center;
   gap: 15px;
 }
 
-.scroll-btn {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+.search-results-section .scroll-btn {
+  background: rgb(var(--surface-2-rgb) / 0.1);
+  border: 1px solid rgb(var(--text-rgb) / 0.12);
   border-radius: 50%;
   width: 50px;
   height: 50px;
@@ -33,33 +41,33 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  color: #e2e8f0;
+  color: var(--text);
   transition: all 0.3s ease;
   flex-shrink: 0;
   z-index: 10;
   backdrop-filter: blur(10px);
 }
 
-.scroll-btn:hover {
-  background: rgba(255, 255, 255, 0.2);
-  color: #4cc9f0;
+.search-results-section .scroll-btn:hover {
+  background: rgb(var(--surface-2-rgb) / 0.2);
+  color: var(--accent);
   transform: scale(1.1);
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
 }
 
-.scroll-btn:active {
+.search-results-section .scroll-btn:active {
   transform: scale(0.95);
 }
 
-.scroll-btn.left {
+.search-results-section .scroll-btn.left {
   order: -1;
 }
 
-.scroll-btn.right {
+.search-results-section .scroll-btn.right {
   order: 1;
 }
 
-.results-list {
+.search-results-section .results-list {
   display: flex;
   gap: 1.4rem; /* Match Homescroll gap */
   overflow-x: auto;
@@ -71,17 +79,17 @@
   -ms-overflow-style: none;
 }
 
-.results-list::-webkit-scrollbar {
+.search-results-section .results-list::-webkit-scrollbar {
   display: none;
 }
 
-.results-list > div {
+.search-results-section .results-list > div {
   flex: 0 0 auto;
   /* Remove animation properties for instant updates */
 }
 
 /* Force horizontal layout for author cards */
-.authors-list > div {
+.search-results-section .authors-list > div {
   flex: 0 0 auto !important;
   display: inline-block !important;
   width: 160px !important; /* Increase width to match bigger avatars */
@@ -89,7 +97,7 @@
 }
 
 /* Character cards same width as author cards */
-.characters-list > div {
+.search-results-section .characters-list > div {
   flex: 0 0 auto !important;
   display: inline-block !important;
   width: 160px !important; /* Increase width to match bigger avatars */
@@ -97,7 +105,7 @@
 }
 
 /* Author profile style */
-.author-profile {
+.search-results-section .author-profile {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -106,15 +114,15 @@
   transition: transform 0.2s;
 }
 
-.author-profile:hover {
+.search-results-section .author-profile:hover {
   transform: scale(1.05);
 }
 
-.author-avatar {
+.search-results-section .author-avatar {
   width: 180px; /* Increased from 120px to 180px */
   height: 180px; /* Increased from 120px to 180px */
   border-radius: 50%;
-  background: linear-gradient(135deg, #2c5364, #203a43, #0f2027);
+  background: linear-gradient(135deg, var(--surface-3), var(--surface-2), var(--surface));
   background-size: cover;
   background-position: center;
   margin-bottom: 0.3rem; /* Reduced from 1rem to 0.3rem */
@@ -122,14 +130,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 4px solid rgba(255, 255, 255, 0.2); /* Thicker border */
+  border: 4px solid rgb(var(--text-rgb) / 0.12); /* Thicker border */
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4); /* Bigger shadow */
 }
 
-.author-name-profile {
+.search-results-section .author-name-profile {
   font-size: 0.9rem; /* Slightly bigger text */
   font-weight: 600;
-  color: white;
+  color: var(--text);
   text-align: center;
   line-height: 1.3;
   display: -webkit-box;
@@ -141,7 +149,7 @@
 }
 
 /* Character profile style */
-.character-profile {
+.search-results-section .character-profile {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -150,15 +158,15 @@
   transition: transform 0.2s;
 }
 
-.character-profile:hover {
+.search-results-section .character-profile:hover {
   transform: scale(1.05);
 }
 
-.character-avatar {
+.search-results-section .character-avatar {
   width: 180px; /* Increased from 120px to 180px */
   height: 180px; /* Increased from 120px to 180px */
   border-radius: 50%;
-  background: linear-gradient(135deg, #7209b7, #4cc9f0, #2c5364);
+  background: linear-gradient(135deg, var(--accent), var(--accent), var(--surface-3));
   background-size: cover;
   background-position: center;
   margin-bottom: 0.3rem; /* Reduced from 1rem to 0.3rem */
@@ -166,16 +174,16 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 4px solid rgba(255, 255, 255, 0.2); /* Thicker border */
+  border: 4px solid rgb(var(--text-rgb) / 0.12); /* Thicker border */
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4); /* Bigger shadow */
   font-size: 2.5rem; /* Slightly bigger icon */
-  color: rgba(255, 255, 255, 0.6);
+  color: rgb(var(--text-rgb) / 0.6);
 }
 
-.character-name-profile {
+.search-results-section .character-name-profile {
   font-size: 0.9rem; /* Slightly bigger text */
   font-weight: 600;
-  color: white;
+  color: var(--text);
   text-align: center;
   line-height: 1.3;
   display: -webkit-box;
@@ -187,7 +195,7 @@
 }
 
 /* User profile style */
-.user-profile {
+.search-results-section .user-profile {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -196,15 +204,15 @@
   transition: transform 0.2s;
 }
 
-.user-profile:hover {
+.search-results-section .user-profile:hover {
   transform: scale(1.05);
 }
 
-.user-avatar {
+.search-results-section .user-avatar {
   width: 180px;
   height: 180px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #4cc9f0, #7209b7, #2c5364);
+  background: linear-gradient(135deg, var(--accent), var(--accent), var(--surface-3));
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -213,17 +221,17 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 4px solid rgba(255, 255, 255, 0.2);
+  border: 4px solid rgb(var(--text-rgb) / 0.12);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
   position: relative;
   overflow: hidden;
 }
 
 /* Ensure initials are only shown when no profile picture */
-.user-avatar .user-initials {
+.search-results-section .user-avatar .user-initials {
   font-size: 3.5rem; /* Increased from 3rem to 3.5rem to match author icon size */
   font-weight: bold;
-  color: white;
+  color: var(--text);
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
   display: flex;
   align-items: center;
@@ -233,14 +241,14 @@
 }
 
 /* Hide initials when background image is present */
-.user-avatar[style*="background-image"] .user-initials {
+.search-results-section .user-avatar[style*="background-image"] .user-initials {
   display: none;
 }
 
-.user-name-profile {
+.search-results-section .user-name-profile {
   font-size: 0.9rem; /* Same as author-name-profile */
   font-weight: 600;
-  color: white;
+  color: var(--text);
   text-align: center;
   line-height: 1.3;
   display: -webkit-box;
@@ -253,16 +261,16 @@
   position: relative;
 }
 
-.user-username {
+.search-results-section .user-username {
   font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgb(var(--text-rgb) / 0.7);
   text-align: center;
   margin-top: 0.1rem;
 }
 
-.mod-badge {
-  background: linear-gradient(135deg, #ff6b6b, #ee5a24);
-  color: white;
+.search-results-section .mod-badge {
+  background: linear-gradient(135deg, var(--danger), var(--danger));
+  color: var(--text);
   font-size: 0.6rem;
   padding: 0.1rem 0.3rem;
   border-radius: 8px;
@@ -272,7 +280,7 @@
 }
 
 /* Users list same width as author and character cards */
-.users-list > div {
+.search-results-section .users-list > div {
   flex: 0 0 auto !important;
   display: inline-block !important;
   width: 160px !important;
@@ -280,7 +288,7 @@
 }
 
 /* Update the existing selectors to include users */
-.authors-list, .characters-list, .users-list {
+.search-results-section .authors-list, .search-results-section .characters-list, .search-results-section .users-list {
   display: flex !important;
   flex-direction: row !important;
   gap: 4rem;
@@ -288,7 +296,7 @@
   scroll-behavior: smooth;
 }
 
-.results-list.authors-list, .results-list.characters-list, .results-list.users-list {
+.search-results-section .results-list.authors-list, .search-results-section .results-list.characters-list, .search-results-section .results-list.users-list {
   display: flex !important;
   flex-direction: row !important;
   flex-wrap: nowrap !important;
@@ -304,50 +312,43 @@
     margin: 30px 0;
   }
   
-  .section-title {
+  .search-results-section .section-title {
     font-size: 1.5rem;
     margin-bottom: 16px;
   }
   
-  .scroll-container {
+  .search-results-section .scroll-container {
     gap: 12px;
   }
   
-  .scroll-btn {
+  .search-results-section .scroll-btn {
     width: 44px;
     height: 44px;
     font-size: 0.9rem;
   }
   
-  .results-list {
+  .search-results-section .results-list {
     gap: 1.2rem; /* Slightly smaller gap for mobile */
   }
   
-  .authors-list > div,
-  .characters-list > div,
-  .users-list > div {
+  .search-results-section .authors-list > div, .search-results-section .characters-list > div, .search-results-section .users-list > div {
     width: 140px !important; /* Adjusted for mobile */
   }
   
-  .author-avatar,
-  .character-avatar,
-  .user-avatar {
+  .search-results-section .author-avatar, .search-results-section .character-avatar, .search-results-section .user-avatar {
     width: 100px; /* Bigger than before but scaled for mobile */
     height: 100px;
   }
   
-  .user-initials {
+  .search-results-section .user-initials {
     font-size: 2.5rem; /* Increased from 2rem to 2.5rem to match responsive author size */
   }
   
-  .author-name-profile,
-  .character-name-profile,
-  .user-name-profile,
-  .user-username {
+  .search-results-section .author-name-profile, .search-results-section .character-name-profile, .search-results-section .user-name-profile, .search-results-section .user-username {
     font-size: 0.8rem;
   }
   
-  .authors-list, .characters-list, .users-list {
+  .search-results-section .authors-list, .search-results-section .characters-list, .search-results-section .users-list {
     gap: 1.5rem;
   }
 }
@@ -358,50 +359,43 @@
     margin: 25px 0;
   }
   
-  .section-title {
+  .search-results-section .section-title {
     font-size: 1.3rem;
     margin-bottom: 14px;
   }
   
-  .scroll-container {
+  .search-results-section .scroll-container {
     gap: 10px;
   }
   
-  .scroll-btn {
+  .search-results-section .scroll-btn {
     width: 40px;
     height: 40px;
     font-size: 0.8rem;
   }
   
-  .results-list {
+  .search-results-section .results-list {
     gap: 1rem; /* Even smaller gap for small screens */
   }
   
-  .authors-list > div,
-  .characters-list > div,
-  .users-list > div {
+  .search-results-section .authors-list > div, .search-results-section .characters-list > div, .search-results-section .users-list > div {
     width: 120px !important;
   }
   
-  .author-avatar,
-  .character-avatar,
-  .user-avatar {
+  .search-results-section .author-avatar, .search-results-section .character-avatar, .search-results-section .user-avatar {
     width: 80px;
     height: 80px;
   }
   
-  .user-initials {
+  .search-results-section .user-initials {
     font-size: 2rem; /* Increased from 1.5rem to 2rem to maintain proportions */
   }
   
-  .author-name-profile,
-  .character-name-profile,
-  .user-name-profile,
-  .user-username {
+  .search-results-section .author-name-profile, .search-results-section .character-name-profile, .search-results-section .user-name-profile, .search-results-section .user-username {
     font-size: 0.75rem;
   }
   
-  .authors-list, .characters-list, .users-list {
+  .search-results-section .authors-list, .search-results-section .characters-list, .search-results-section .users-list {
     gap: 1.2rem;
   }
 }
