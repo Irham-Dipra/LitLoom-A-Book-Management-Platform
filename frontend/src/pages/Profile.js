@@ -7,7 +7,7 @@ import Navbar from '../components/Navbar';
 import { FilterProvider } from '../contexts/FilterContext';
 import API_URL from '../config/api';
 import { FaBook, FaCalendarAlt, FaStar, FaChartBar, FaBullseye, FaFire, FaUser, FaBookOpen, FaTrophy, FaChartPie } from 'react-icons/fa';
-import { clearSession } from '../auth/session';
+import { clearSession, isDemoSession } from '../auth/session';
 
 const Profile = () => {
   const { userId } = useParams(); // Get userId from URL params
@@ -417,9 +417,11 @@ const Profile = () => {
             {/* Only show actions for own profile */}
             {!isPublicProfile && (
               <div className="profile-actions">
-                <button className="edit-profile-btn" onClick={handleEditProfile}>
-                  ✏️ Edit Profile
-                </button>
+                {!isDemoSession() && (
+                  <button className="edit-profile-btn" onClick={handleEditProfile}>
+                    ✏️ Edit Profile
+                  </button>
+                )}
                 {user.is_moderator && (
                   <button className="moderator-dashboard-btn" onClick={() => navigate('/moderator-dashboard')}>
                     🔧 Moderator Dashboard
